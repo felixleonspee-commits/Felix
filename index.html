@@ -321,7 +321,7 @@ q.vli{display:block;quotes:none;margin:5px 0 0;padding:4px 8px;background:#eef6e
 .mtab{overflow-x:auto}.mtab table{border-collapse:collapse;width:100%;font-size:.9rem}.mtab th,.mtab td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.mtab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 footer .byline{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #ddd6c4;font-size:.8rem;color:#5f5a4c}
 </style>
-<style>.zkb{margin-bottom:10px}.zkb h4{text-transform:none;letter-spacing:0;font-size:1rem;line-height:1.35}.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef6ef;font-size:.82rem;margin:2px 2px 2px 0}</style></head>
+<style>.zkb{margin-bottom:10px}.zkb h4{text-transform:none;letter-spacing:0;font-size:1rem;line-height:1.35}.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef6ef;font-size:.82rem;margin:2px 2px 2px 0}</style><style>.allf{width:100%;margin-top:12px;text-align:left}</style></head>
 <body>
 <div class="wrap">
 <header class="top"><h1>Unterrichts<em>versuche</em> Sport</h1><p><span id="kl">Klasse 1–13</span> nach den Hamburger Bildungsplänen. <span id="etappe"></span></p></header>
@@ -9016,18 +9016,18 @@ function match(u){
 }
 function hl(text){let h=esc(text);terms().forEach(t=>{if(t.length<2)return;const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')});return h}
 function snippet(u){const t=terms()[0];if(!t)return'';if((u.titel+' '+u.thema).toLowerCase().includes(t))return'';const i=u.low.indexOf(t);if(i<0)return'';const a=Math.max(0,i-60),b=Math.min(u.blob.length,i+t.length+80);return `<p class="snip">…${hl(u.blob.slice(a,b).replace(/\s+/g,' '))}…</p>`}
-const GR=['bf','kb','quer'];
+const GR=['bf','kb','quer','stufe'];
 const draft={bf:new Set(),kb:new Set(),quer:new Set(),stufe:new Set()};
 const cnt=f=>pool().filter(f).length;
 const N={bf:v=>cnt(u=>u.bf==v),kb:v=>cnt(u=>u.kb==v),quer:v=>cnt(u=>u.quer.includes(v)),stufe:v=>cnt(u=>u.stufe==v)};
 const LABEL={bf:v=>`${v} ${BF[v]}`,kb:v=>KB[v][0],quer:v=>v,stufe:v=>STUFE_L[v]};
-const GNAME={bf:'Bewegungsfeld',kb:'Pädagogische Perspektive',quer:'Querschnittsthema',stufe:'Schulstufe'};
+const GNAME={bf:'Bewegungsfeld',kb:'Pädagogische Perspektive',quer:'Querschnittsthema',stufe:'Schulform'};
 function syncDraft(){GR.forEach(g=>draft[g]=new Set(state[g]))}
 function draftCount(){return pool().filter(u=>(!draft.bf.size||draft.bf.has(u.bf))&&(!draft.kb.size||draft.kb.has(u.kb))&&(!draft.stufe.size||draft.stufe.has(u.stufe))&&(!draft.quer.size||u.quer.some(q=>draft.quer.has(q)))&&terms().every(t=>u.low.includes(t))).length}
 function dirty(){return GR.some(g=>draft[g].size!==state[g].size||[...draft[g]].some(v=>!state[g].has(v)))}
 function fi(g,val,inner){const on=draft[g].has(val),n=N[g](val);return `<button class="fi" data-d="${g}" data-v="${esc(val)}" role="checkbox" aria-checked="${on}" ${n===0?'disabled':''}><span class="cbx" aria-hidden="true"></span>${inner}<span class="n">${n}</span></button>`}
 function filterPanel(){const n=draftCount(),sel=GR.reduce((a,g)=>a+draft[g].size,0);
- return `<div class="fgroup"><span class="lab">Bewegungsfeld</span><div class="fl">${Object.keys(BF).map(b=>fi('bf',+b,`<span class="no">${b}</span>${BF[b]}`)).join('')}</div></div>
+ return `${state.form==='all'?`<div class="fgroup"><span class="lab">Schulform</span><div class="fl">${[['GS','Grundschule (Kl. 1–4)'],['Sek I','Stadtteilschule und Gymnasium (Kl. 5–10)'],['Sek II','Oberstufe (Kl. 11–13)']].map(([v,t])=>fi('stufe',v,t)).join('')}</div></div>`:''}<div class="fgroup"><span class="lab">Bewegungsfeld</span><div class="fl">${Object.keys(BF).map(b=>fi('bf',+b,`<span class="no">${b}</span>${BF[b]}`)).join('')}</div></div>
  <div class="fgroup"><span class="lab">Pädagogische Perspektive</span><div class="fl">${Object.keys(KB).map(k=>fi('kb',k,`<span class="dot" style="background:${KB[k][1]}"></span>${KB[k][0]}`)).join('')}</div></div>
  <div class="fgroup"><span class="lab">Querschnittsthema</span><div class="fl">${QUER.map(q=>fi('quer',q,q)).join('')}</div></div>
  <div class="apply"><button class="btn pri big" id="apply" ${n?'':'disabled'}>${n?`${sel?'Auswahl anzeigen':'Alle anzeigen'} (${n})`:'Keine Treffer für diese Auswahl'}</button>${sel?`<button class="btn" id="clear">Auswahl leeren</button>`:''}</div>
@@ -9155,21 +9155,21 @@ const FORM={gs:['Grundschule','Klasse 1–4','GS','#0c6b4e'],sts:['Stadtteilschu
 const FORM_T={gs:'45 Minuten, spielerische und erkundende Zugänge',sts:'90 Minuten, stärker strukturiert, mit Blick auf große Leistungsspannen und das soziale Miteinander',gym:'90 Minuten, mit höherem Anspruch an Selbstständigkeit, Fachsprache und Begründung',os:'90 Minuten, Studienstufe und Vorstufe, mit Bezug zur Sporttheorie'};
 const VAR={};
 function V(id,f,gruppe,fokus,ziele,v,extra){(VAR[id]=VAR[id]||{})[f]={gruppe,fokus,ziele:ziele.map(z=>({b:{m:'motorisch',k:'kognitiv',s:'sozial-affektiv'}[z[0]],st:z[1],op:z[2],text:z[3]})),v:v||{},extra:extra?[extra]:[]}}
-if(FIXED){state.form=FIXED;document.title='Unterrichtsversuche Sport '+FORM[FIXED][0]+' '+FORM[FIXED][1].replace('Klasse ','')}else try{const f=localStorage.getItem('uvsport.form');if(FORM[f])state.form=f}catch(e){}
-function setForm(f){if(FIXED)return;state.form=FORM[f]?f:null;try{state.form?localStorage.setItem('uvsport.form',state.form):localStorage.removeItem('uvsport.form')}catch(e){}}
-const pool=()=>state.form?UV.filter(u=>u.stufe===FORM[state.form][2]):UV;
-function VU(u,f){if(!u||u.stufe!=='Sek I')return u;f=f||state.form;if(f!=='sts')f='gym';const v=(VAR[u.id]||{})[f];if(!v)return u;const n=FORM[f][0];
+if(FIXED){state.form=FIXED;document.title='Unterrichtsversuche Sport '+FORM[FIXED][0]+' '+FORM[FIXED][1].replace('Klasse ','')}else try{const f=localStorage.getItem('uvsport.form');if(FORM[f]||f==='all')state.form=f}catch(e){}
+function setForm(f){if(FIXED)return;state.form=FORM[f]||f==='all'?f:null;if(state.form!=='all')state.stufe.clear(),draft.stufe.clear();try{state.form?localStorage.setItem('uvsport.form',state.form):localStorage.removeItem('uvsport.form')}catch(e){}}
+const pool=()=>state.form&&state.form!=='all'?UV.filter(u=>u.stufe===FORM[state.form][2]):UV;
+function VU(u,f){if(!u||u.stufe!=='Sek I')return u;f=f||(state.form==='all'?state.vf:state.form);if(f!=='sts')f='gym';const v=(VAR[u.id]||{})[f];if(!v)return u;const n=FORM[f][0];
  const zs=v.ziele.concat(v.ziele.some(z=>z.b==='sozial-affektiv')?[]:u.ziele.filter(z=>z.b==='sozial-affektiv'));
  return Object.assign({},u,{form:f,fokus:v.fokus,ziele:zs,bedingung:Object.assign({},u.bedingung,{gruppe:v.gruppe}),
   verlauf:u.verlauf.map((p,i)=>v.v[i]?Object.assign({},p,{was:p.was+` Passung ${n}: `+v.v[i]}):p),
   diff:Object.assign({},u.diff,f==='sts'?{leichter:v.extra.concat(u.diff.leichter)}:{schwerer:v.extra.concat(u.diff.schwerer)}),
   didaktik:u.didaktik+` Passung für die Schulform ${n}: `+v.fokus,
   bp:f==='sts'?u.bp+' Für die Stadtteilschule ist der Bildungsplan Stadtteilschule, Jahrgangsstufen 5–11, maßgeblich; Modul und Seitenzahlen dort [prüfen].':u.bp})}
-function formChooser(){app.innerHTML=`<section class="cat"><div class="ch"><h2>Für welche Schulform planst du?</h2><span>Die Auswahl lässt sich jederzeit wechseln</span></div><div class="tiles t4 ftiles">${Object.keys(FORM).map(f=>{const n=UV.filter(u=>u.stufe===FORM[f][2]).length;return `<button class="tile" data-form="${f}" style="--k:${FORM[f][3]}"><span class="big">${FORM[f][1].replace('Klasse ','')}</span><b>${FORM[f][0]}</b><i>${FORM_T[f]}</i><span class="n">${n}</span></button>`}).join('')}</div></section>
+function formChooser(){app.innerHTML=`<section class="cat"><div class="ch"><h2>Für welche Schulform planst du?</h2><span>Die Auswahl lässt sich jederzeit wechseln</span></div><div class="tiles t4 ftiles">${Object.keys(FORM).map(f=>{const n=UV.filter(u=>u.stufe===FORM[f][2]).length;return `<button class="tile" data-form="${f}" style="--k:${FORM[f][3]}"><span class="big">${FORM[f][1].replace('Klasse ','')}</span><b>${FORM[f][0]}</b><i>${FORM_T[f]}</i><span class="n">${n}</span></button>`}).join('')}</div><button class="tile allf" data-form="all" style="--k:#17201c"><span class="big">1–13</span><b>Alle Schulformen</b><i>Alle Unterrichtsversuche zusammen, mit Filter nach Schulform</i><span class="n">${UV.length}</span></button></section>
  <p class="note" style="margin-top:14px">Stadtteilschule und Gymnasium nutzen dieselben Themen der Klassen 5 bis 10. Lernziele, Lerngruppe, einzelne Phasen und die Differenzierung sind jeweils an die Schulform angepasst.</p><div class="bar2"><button class="btn" data-nav="hilfe">Neu hier? So geht's</button></div>`}
-function formBar(){const f=state.form;return f?`<div class="formbar" style="--k:${FORM[f][3]}"><span><b>${FORM[f][0]}</b> ${FORM[f][1]} · ${pool().length} Unterrichtsversuche</span>${FIXED?'':'<button class="lnk" style="margin:0" data-form="">Schulform wechseln</button>'}</div>`:''}
+function formBar(){const f=state.form;if(f==='all')return `<div class="formbar" style="--k:#17201c"><span><b>Alle Schulformen</b> Klasse 1–13 · ${pool().length} Unterrichtsversuche</span><button class="lnk" style="margin:0" data-form="">Schulform wechseln</button></div>`;return f?`<div class="formbar" style="--k:${FORM[f][3]}"><span><b>${FORM[f][0]}</b> ${FORM[f][1]} · ${pool().length} Unterrichtsversuche</span>${FIXED?'':'<button class="lnk" style="margin:0" data-form="">Schulform wechseln</button>'}</div>`:''}
 function formNote(u){if(u.stufe!=='Sek I')return'';const f=u.form||'gym';return `<div class="fnote" style="--k:${FORM[f][3]}">${FIXED?'':`<div class="seg" role="group" aria-label="Schulform">${['sts','gym'].map(x=>`<button data-form="${x}" aria-pressed="${x===f}">${FORM[x][0]}</button>`).join('')}</div>`}${u.fokus?`<p><b>Passung für die Schulform ${FORM[f][0]}.</b> ${esc(u.fokus)}</p>`:''}</div>`}
-document.addEventListener('click',e=>{const c=e.target.closest('[data-form]');if(!c||FIXED)return;const f=c.dataset.form,onUv=UV.some(u=>u.id===location.hash.slice(1));setForm(f);if(onUv&&f){const y=scrollY;route();window.scrollTo(0,y);return}clearAll();go('')});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-form]');if(!c||FIXED)return;const f=c.dataset.form,onUv=UV.some(u=>u.id===location.hash.slice(1));if(onUv&&state.form==='all'&&(f==='sts'||f==='gym')){state.vf=f;const y=scrollY;route();window.scrollTo(0,y);return}setForm(f);if(onUv&&f){const y=scrollY;route();window.scrollTo(0,y);return}clearAll();go('')});
 
 // Passungen Stadtteilschule und Gymnasium, Bewegungsfelder 1 bis 3
 V(`bf1-lue-2`,`sts`,`26 SuS, Klasse 9. Große Leistungsspanne, einige mit wenig Bewegungserfahrung und geringer Frustrationstoleranz bei Fehlversuchen. Tablets lenken schnell ab, abwertende Kommentare zu Videos kommen vor.`,
