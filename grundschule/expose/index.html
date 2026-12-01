@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sport GS: Exposé und Installationsanleitung</title>
+<style>
+@page{size:A4;margin:14mm 15mm 16mm}
+*{box-sizing:border-box}
+:root{--g:#14532d;--g2:#16a34a;--gl:#ecfdf5;--ink:#16241c;--mut:#5b6b61;--line:#e3e8e3;--bg:#fbfaf6}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Inter Display",Inter,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;margin:0}
+h2{font-size:1.7rem;margin:0 0 .7rem}
+h3{font-size:1.08rem;margin:0 0 .35rem}
+p{margin:0 0 .8rem}
+a{color:var(--g)}
+.kick{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g2);margin-bottom:.4rem}
+section{padding:34px 0 10px}
+/* Titel */
+.cover{background:var(--g);color:#fff;padding:44px 0 0;overflow:hidden}
+.cover .kick{color:#bbf7d0}
+.cover h1{font-size:2.6rem;line-height:1.05;margin:.3rem 0 1rem}
+.cover h1 em{font-style:normal;color:#fde047}
+.cover .lead{font-size:1.12rem;color:#dcfce7;max-width:40rem}
+.phones{display:flex;gap:16px;justify-content:center;margin:28px 0 -60px}
+.phone{flex:0 0 auto;width:170px;border-radius:24px;background:#0b1f14;padding:7px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;border-radius:18px}
+.phones .phone:nth-child(2){transform:translateY(-22px)}
+.access{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:84px;display:flex;gap:22px;align-items:center;position:relative;z-index:2}
+.access img{width:118px;height:118px;flex:0 0 auto}
+.url{font-family:ui-monospace,"SF Mono","DejaVu Sans Mono",monospace;font-weight:700;color:var(--g);word-break:break-all;font-size:1rem}
+.btn{display:inline-block;margin-top:10px;background:var(--g2);color:#fff!important;text-decoration:none;font-weight:700;border-radius:12px;padding:11px 18px}
+/* Bausteine */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border-radius:16px;padding:18px;margin:0 0 14px}
+.green{background:var(--gl);border:1px solid #bbf7d0}
+.yellow{background:#fefce8;border:1px solid #fde68a}
+.grey{background:#f3f4f1;border:1px solid var(--line)}
+.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 6px}
+.rhythm div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--g2);border-radius:12px;padding:12px;font-size:.92rem}
+.rhythm b{display:block;font-size:1rem;margin-bottom:2px}
+.cur{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;margin:0 0 22px;break-inside:avoid}
+.cur .phone{width:200px;border-radius:22px}
+.cur ul,.card ul,.box ul{margin:.3rem 0 0;padding-left:1.2rem}
+.cur li,.card li,.box li{margin:.2rem 0}
+.no{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--g);color:#fff;font-weight:700;font-size:.85rem;margin-right:8px;padding:0 6px}
+.cur h3{display:flex;align-items:center}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tools div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--g2);border-radius:12px;padding:12px 14px;font-size:.94rem}
+.tools b{display:block}
+.steps{list-style:none;padding:0;margin:.4rem 0 0;counter-reset:s}
+.steps li{position:relative;padding:0 0 .7rem 40px;min-height:30px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--g2);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.sym{display:inline-block;border:1px solid #9ca3af;border-radius:6px;padding:0 6px;font-size:.85rem;font-weight:600;background:#fff;white-space:nowrap}
+.dev{break-inside:avoid}
+.dev h3{font-size:1.15rem;margin-bottom:.2rem}
+.dev .hint{font-size:.88rem;color:var(--mut);margin:0 0 .4rem}
+.faq h3{font-size:1rem;margin-top:.9rem}
+.faq p{margin:.15rem 0 0}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:16px 0 30px;font-size:.82rem;color:var(--mut)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;text-decoration:none;font-size:.88rem;font-weight:600}
+.small{font-size:.88rem;color:var(--mut)}
+/* Handy und schmale Seiten */
+@media (max-width:640px){
+ body{font-size:15px}
+ .wrap{padding:0 16px}
+ .cover{padding-top:30px}
+ .cover h1{font-size:2rem}
+ .phone{width:118px;border-radius:16px;padding:5px}.phone img{border-radius:12px}
+ .phones{gap:10px}.phones .phone:nth-child(3){display:none}
+ .access{flex-direction:column;align-items:flex-start;padding:18px;margin-top:76px}
+ .access img{display:none}
+ .grid2,.grid3,.tools{grid-template-columns:1fr}
+ .rhythm{grid-template-columns:1fr 1fr}
+ .cur{grid-template-columns:1fr;gap:12px}
+ .cur .phone{width:150px;margin:0 auto}
+ h2{font-size:1.45rem}
+ section{padding-top:26px}
+}
+/* Druck */
+@media print{
+ body{background:#fff;font-size:10.5pt}
+ .cover{margin:-14mm -15mm 0;padding:16mm 15mm 0}
+ section{padding:7mm 0 0}
+ .pb{break-before:page}
+ .card,.box,.tools div,.rhythm div,.steps li,.access,.dev,.cur{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ .toc{display:none}
+ .btn{display:none}
+ section#stunden{break-before:auto}
+ .kick{break-after:avoid}
+}
+@media print and (min-width:641px){
+ .cover h1{font-size:28pt}
+ .cover .lead{font-size:11pt}
+ .phones{margin:16px 0 -40px}
+ .phone{width:128px;border-radius:18px;padding:5px}.phone img{border-radius:14px}
+ .access{margin-top:56px;padding:14px}
+ .access img{width:96px;height:96px}
+ .cur{grid-template-columns:150px 1fr;gap:16px;margin-bottom:14px}
+ .cur .phone{width:150px}
+ .rhythm{grid-template-columns:1fr 1fr}
+ h2{font-size:17pt}
+ .card{padding:12px}
+}
+@media print and (max-width:640px){
+ body{font-size:9.5pt}
+ .cur{display:block;break-inside:auto;margin-bottom:12px}
+ .cur::after{content:"";display:block;clear:both}
+ .cur .phone{float:right;width:92px;margin:0 0 8px 10px;border-radius:12px;padding:4px}
+ .cur .phone img{border-radius:9px}
+ .phones{margin:14px 0 -40px}
+ .phones .phone{width:96px}
+ .access{margin-top:52px}
+ section{padding-top:4mm}
+ .pb{break-before:auto}
+ #curriculum{break-before:page}
+ .rhythm{grid-template-columns:1fr 1fr}
+ .rhythm div{padding:8px;font-size:.85rem}
+ .cover{margin:-8mm -6mm 0;padding:10mm 6mm 0}
+ .btn{display:inline-block}
+}
+</style></head><body>
+
+<header class="cover">
+ <div class="wrap">
+  <div class="kick">Exposé · Fridtjof-Nansen-Grundschule · Fachschaft Sport</div>
+  <h1>Unser Sportcurriculum<br><em>in der Hosentasche</em></h1>
+  <p class="lead">„Sport GS“ bringt das schulinterne Fachcurriculum Sport in die Halle: alle Unterrichtsvorhaben, der Stoffverteilungsplan je Jahrgang, die Beobachtungskriterien und die Zeugniskompetenzen. Dazu kommen 117 ausgearbeitete Stunden, die genau dazu passen. Auf dem Handy, dem Tablet oder dem Computer, auch ohne Internet.</p>
+  <div class="phones">
+   <div class="phone"><img src="s_curr.png" alt="Schulcurriculum in der App"></div>
+   <div class="phone"><img src="s_svp.png" alt="Stoffverteilungsplan je Jahrgang"></div>
+   <div class="phone"><img src="s_vl.png" alt="Stundenverlauf mit Impulsfragen"></div>
+  </div>
+  <div class="access">
+   <img src="qr_gs.png" alt="QR-Code zur App">
+   <div>
+    <div class="kick">So kommst du zur App</div>
+    <div class="url">felixleonspee-commits.github.io/Felix/grundschule/</div>
+    <p class="small" style="margin:.4rem 0 0">Adresse antippen oder QR-Code scannen, dann zum Home-Bildschirm hinzufügen. Die Schritt-für-Schritt-Anleitung steht weiter unten.</p>
+    <a class="btn" href="https://felixleonspee-commits.github.io/Felix/grundschule/">App öffnen</a>
+   </div>
+  </div>
+  <nav class="toc" aria-label="Inhalt">
+   <a href="#sinn">Wozu die App</a><a href="#curriculum">Schulcurriculum</a><a href="#stunden">Stunden</a><a href="#fachschaft">Nutzen</a><a href="#werkzeuge">Werkzeuge</a><a href="#installation">Installation</a><a href="#daten">Daten</a><a href="SportGS_Expose_A4.pdf">PDF A4</a><a href="SportGS_Expose_Handy.pdf">PDF Handy</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section id="sinn">
+ <div class="kick">Ausgangslage</div>
+ <h2>Wozu die App?</h2>
+ <p>Unser Fachcurriculum Sport ist ein gutes Dokument. Es hat aber 62 Seiten, und im Hallenalltag liegt es meistens im Ordner. Wer eine Stunde plant, sucht dann Stoffverteilungsplan, Unterrichtsvorhaben, Beobachtungskriterien und Material an verschiedenen Stellen zusammen. Neue Kolleginnen und Kollegen oder Vertretungslehrkräfte kennen es oft gar nicht.</p>
+ <p>Die App ordnet alles an einem Ort und verknüpft es. Vom Stoffverteilungsplan kommst du mit einem Tippen zum Unterrichtsvorhaben und von dort zur fertigen Stunde mit Verlauf, Hallenskizze und Material. Umgekehrt zeigt jede Stunde, zu welchem Vorhaben unseres Curriculums sie gehört.</p>
+ <div class="grid3">
+  <div class="card"><h3>Ein roter Faden</h3><p style="margin:0">Alle arbeiten mit demselben Plan und demselben Lernrhythmus, egal wer die Klasse unterrichtet.</p></div>
+  <div class="card"><h3>Weniger Suchen</h3><p style="margin:0">Curriculum, Stunde und Material liegen zusammen. Planung geht schneller.</p></div>
+  <div class="card"><h3>Immer dabei</h3><p style="margin:0">Als App auf dem Handy, auch offline in der Halle oder im Lehrschwimmbecken.</p></div>
+ </div>
+</section>
+
+<section id="curriculum" class="pb">
+ <div class="kick">Schwerpunkt</div>
+ <h2>Das Schulcurriculum in der App</h2>
+ <p>Der Reiter „Schulcurriculum“ bildet unser Fachcurriculum Sport in sieben Abschnitten ab. Grundlage sind das Fachcurriculum der FNS mit Rahmenplan und Stoffverteilungsplan sowie der Bildungsplan Sport Grundschule (BSB, 2022a).</p>
+
+ <div class="cur">
+  <div class="phone"><img src="s_curr.png" alt="Abschnitt So arbeiten wir"></div>
+  <div>
+   <h3><span class="no">01</span>So arbeiten wir im Sportunterricht</h3>
+   <p>Jede Stunde folgt unserem Lernrhythmus:</p>
+   <div class="rhythm">
+    <div><b>Erleben</b>Die Kinder probieren frei aus und entdecken eigene Lösungen.</div>
+    <div><b>Austauschen</b>Sie erzählen, was sie beobachtet haben, und vergleichen.</div>
+    <div><b>Verstehen</b>Die Lehrkraft bündelt das zu wenigen Merkmalen.</div>
+    <div><b>Anwenden</b>Die Kinder üben mit dem neuen Wissen im Spiel oder in einer Aufgabe.</div>
+   </div>
+   <p class="small">Dazu die sieben Leitlinien der Fachschaft, vom Ritual bis zum Schulausblick.</p>
+  </div>
+ </div>
+
+ <div class="cur">
+  <div class="phone"><img src="s_svp.png" alt="Stoffverteilungsplan"></div>
+  <div>
+   <h3><span class="no">02–04</span>Unterrichtsvorhaben und Stoffverteilungsplan</h3>
+   <ul>
+    <li><b>18 Unterrichtsvorhaben</b> für Jahrgang 1/2 und 3/4, jeweils mit Kompetenzen, Inhalten und Ideen.</li>
+    <li><b>Stoffverteilungsplan:</b> zehn Vorhaben pro Jahrgang, so wie sie im Fachcurriculum stehen. Schwimmen und psychomotorische Bewegungslandschaften laufen parallel.</li>
+    <li>Jeder Eintrag ist ein Link. Der Name führt zum Vorhaben, der Pfeil direkt zur ausgearbeiteten Stunde.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="cur">
+  <div class="phone"><img src="s_ex.png" alt="Exemplarische Unterrichtsvorhaben"></div>
+  <div>
+   <h3><span class="no">05</span>Exemplarische Unterrichtsvorhaben</h3>
+   <p>Die 16 Beispielvorhaben aus dem Fachcurriculum, vom Zielgerichteten Werfen bis zum Tabata-Training. Zu jedem stehen Jahrgang, Bewegungsfeld, Stundenzahl und die <b>Beobachtungskriterien</b> („Können die Kinder …?“) für das Ende von Jahrgang 2 und die Regelanforderungen am Ende von Jahrgang 4. Ein Link führt zur passenden Stunde und Reihe.</p>
+  </div>
+ </div>
+
+ <div class="cur">
+  <div class="phone"><img src="s_zk.png" alt="Zeugniskompetenzen"></div>
+  <div>
+   <h3><span class="no">06</span>Zeugniskompetenzen Klasse 1 bis 4</h3>
+   <p>Die drei Sportkompetenzen des Hamburger Zeugnisformulars: fair sein und Regeln einhalten, Anstrengungsbereitschaft zeigen, Bewegungsformen erfolgreich ausführen. Zu jeder Kompetenz steht, woran du sie in der Halle beobachtest, was am Ende von Jahrgang 2 und 4 erwartet wird und welche Stunden dazu passen. Dazu kommen die Skala, die Angabe zur Schwimmfähigkeit und die Notenregeln je Jahrgang (BSB, 2022c).</p>
+  </div>
+ </div>
+
+ <div class="box green">
+  <h3><span class="no">07</span>Besonderheiten und Events</h3>
+  <p style="margin:0">Schulschwimmen in Jahrgang 1 bis 3, psychomotorische Bewegungslandschaften, Bundesjugendspiele Turnen und Leichtathletik im Wechsel, Fußballturnier Jahrgang 3/4, Sponsorenlauf und „Das Zehntel“ mit den Vorhaben, die darauf vorbereiten.</p>
+ </div>
+</section>
+
+<section id="stunden" class="pb">
+ <div class="kick">Vom Curriculum zur Stunde</div>
+ <h2>117 Stunden, die zum Curriculum passen</h2>
+ <p>Jede der 117 Grundschulstunden ist einem Vorhaben unseres Curriculums zugeordnet und folgt dem Lernrhythmus. Gebaut sind sie nach denselben Qualitätsstandards:</p>
+ <div class="grid2">
+  <div class="card"><h3>Planung</h3><ul>
+   <li>Lernziele mit Operatoren, abgeleitet aus dem Bildungsplan</li>
+   <li>Bedingungs- und Sachanalyse</li>
+   <li>Verlaufsplan für 40 Minuten netto</li>
+   <li>Differenzierung und Inklusion</li></ul></div>
+  <div class="card"><h3>Für die Halle</h3><ul>
+   <li>Hallenskizze für die Einfeldhalle, Hinweis für die Mehrfeldhalle</li>
+   <li>Material und Sicherheit</li>
+   <li>Reflexionsfragen für Kinder und Lehrkraft</li>
+   <li>Ganze Stunde als PDF zum Ausdrucken</li></ul></div>
+ </div>
+ <div class="cur" style="margin-top:18px">
+  <div class="phone"><img src="s_vl.png" alt="Stundenverlauf mit Impulsfragen"></div>
+  <div>
+   <h3>Unterrichtsreihen mit Stundenverlauf</h3>
+   <p>Jede Stunde steht in ihrer Unterrichtsreihe. Du siehst, was vorher kam und was folgt, mit Stundenziel und Grobverlauf für jede Stunde der Reihe. Für Klasse 1 hat jede Reihenstunde schon einen ausführlichen Verlauf in sieben Phasen mit Minuten, Organisation und einer <b>Impulsfrage</b> der Lehrkraft für jede Phase. Die Klassen 2 bis 4 folgen.</p>
+  </div>
+ </div>
+</section>
+
+<section id="fachschaft">
+ <div class="kick">Nutzen</div>
+ <h2>Was die App der Fachschaft bringt</h2>
+ <div class="grid2">
+  <div class="card"><h3>Neue Kolleginnen und Kollegen</h3><p style="margin:0">Finden sich schnell in unser Curriculum ein und haben ab der ersten Woche passende Stunden.</p></div>
+  <div class="card"><h3>Vertretung</h3><p style="margin:0">Jahrgang wählen, Vorhaben antippen, Stunde öffnen. Die Vertretung arbeitet im Plan der Klasse weiter.</p></div>
+  <div class="card"><h3>Zeugnisse</h3><p style="margin:0">Beobachtungskriterien und Zeugniskompetenzen stehen nebeneinander. Das macht Einschätzungen nachvollziehbar.</p></div>
+  <div class="card"><h3>Fachkonferenz</h3><p style="margin:0">Eine gemeinsame Grundlage, um das Curriculum weiterzuentwickeln: Was fehlt, was passt nicht mehr?</p></div>
+ </div>
+</section>
+
+<section id="werkzeuge">
+ <div class="kick">Außerdem in der App</div>
+ <h2>Weitere Werkzeuge</h2>
+ <p>Unter „So geht's“ erklärt die App jede Funktion Schritt für Schritt.</p>
+ <div class="tools">
+  <div><b>Methoden und Rückmeldung</b>58 Methoden für die Halle, mit Feedbackformen und Hinweisen zum Loben.</div>
+  <div><b>Konflikte begleiten</b>Fünf Schritte mit Sätzen für die Situation, typische Fälle aus der Halle.</div>
+  <div><b>Neurodivergente Kinder</b>Anzeichen, Hilfen und Ideen, wenn ein Kind anders lernt oder überlastet ist.</div>
+  <div><b>Meine Lerngruppen</b>Klassen anlegen, Stunden festhalten, Beobachtungen pro Kind notieren.</div>
+  <div><b>Reflexionstool</b>Eine Situation nach der Stunde in drei Minuten einordnen und einen Impuls mitnehmen.</div>
+  <div><b>Kollegiale Fallberatung</b>Ablauf in acht Phasen mit Rollen, Uhr und Protokoll.</div>
+ </div>
+</section>
+
+<section id="installation" class="pb">
+ <div class="kick">Anleitung</div>
+ <h2>Die App installieren</h2>
+ <p>Du brauchst kein Konto und keinen App Store. Die App wird über den Browser installiert und liegt danach wie jede andere App auf dem Startbildschirm. Das dauert etwa eine Minute.</p>
+ <div class="box yellow">
+  <h3>Adresse</h3>
+  <a class="url" href="https://felixleonspee-commits.github.io/Felix/grundschule/">https://felixleonspee-commits.github.io/Felix/grundschule/</a>
+  <p class="small" style="margin:.4rem 0 0">Auf Groß- und Kleinschreibung achten: „Felix“ mit großem F. Für die Installation brauchst du einmal Internet, danach läuft die App auch offline.</p>
+ </div>
+
+ <div class="grid2">
+  <div class="card dev">
+   <h3>iPhone und iPad</h3>
+   <p class="hint">mit Safari</p>
+   <ol class="steps">
+    <li>Die Adresse in <b>Safari</b> öffnen.</li>
+    <li>Unten (iPad: oben rechts) auf das Teilen-Symbol <span class="sym">□↑</span> tippen.</li>
+    <li>Etwas nach unten wischen und <b>„Zum Home-Bildschirm“</b> wählen.</li>
+    <li>Den Namen „Sport GS“ lassen und oben rechts auf <b>„Hinzufügen“</b> tippen.</li>
+   </ol>
+  </div>
+  <div class="card dev">
+   <h3>Android</h3>
+   <p class="hint">mit Chrome</p>
+   <ol class="steps">
+    <li>Die Adresse in <b>Chrome</b> öffnen.</li>
+    <li>Oben rechts auf das Menü <span class="sym">⋮</span> tippen.</li>
+    <li><b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b> wählen.</li>
+    <li>Mit <b>„Installieren“</b> bestätigen.</li>
+   </ol>
+  </div>
+  <div class="card dev">
+   <h3>Windows und Chromebook</h3>
+   <p class="hint">mit Chrome oder Edge</p>
+   <ol class="steps">
+    <li>Die Adresse öffnen.</li>
+    <li>Rechts in der Adresszeile auf das Installieren-Symbol <span class="sym">⊕</span> klicken.</li>
+    <li>Kein Symbol zu sehen? Im Menü <span class="sym">⋮</span> bzw. <span class="sym">…</span> nach „App installieren“ suchen.</li>
+    <li>Mit <b>„Installieren“</b> bestätigen.</li>
+   </ol>
+  </div>
+  <div class="card dev">
+   <h3>Mac</h3>
+   <p class="hint">mit Safari oder Chrome</p>
+   <ol class="steps">
+    <li>Die Adresse öffnen.</li>
+    <li>Safari: Menü <b>„Ablage“</b> und dann <b>„Zum Dock hinzufügen“</b>.</li>
+    <li>Chrome: Installieren-Symbol in der Adresszeile.</li>
+    <li>Die App startet dann aus dem Dock oder dem Programme-Ordner.</li>
+   </ol>
+  </div>
+ </div>
+
+ <div class="box green" style="margin-top:14px">
+  <h3>Geschafft, wenn …</h3>
+  <p style="margin:0">… auf dem Startbildschirm das grüne Symbol <b>„Sport GS“</b> liegt und die App sich ohne Adresszeile öffnet. Neue Inhalte lädt sie von selbst, sobald du sie mit Internet öffnest. Erscheint eine Änderung nicht, die App einmal ganz schließen und neu starten.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Die Seite lädt nicht.</h3>
+  <p>Adresse prüfen, besonders das große F in „Felix“. Ohne Internet lässt sich die App beim ersten Mal nicht öffnen.</p>
+  <h3>Auf dem iPhone fehlt „Zum Home-Bildschirm“.</h3>
+  <p>Die Seite in Safari öffnen, nicht in einer anderen App. Im Teilen-Menü ganz nach unten wischen, der Eintrag steht oft weiter unten.</p>
+  <h3>Ich habe eine HTML-Datei bekommen, die nicht reagiert.</h3>
+  <p>Die Dateien-App zeigt nur eine Vorschau ohne Funktionen. Bitte den Link oben nutzen.</p>
+  <h3>Wie lösche ich die App?</h3>
+  <p>Wie jede andere App: Symbol lange drücken und entfernen. Deine Einträge auf diesem Gerät gehen dabei verloren, deshalb vorher unter „Meine Lerngruppen“ eine Sicherung speichern.</p>
+ </div>
+</section>
+
+<section id="daten">
+ <div class="kick">Daten und Datenschutz</div>
+ <h2>Deine Daten bleiben auf deinem Gerät</h2>
+ <div class="grid2">
+  <div class="card"><h3>Kein Konto, keine Cloud</h3><p style="margin:0">Lerngruppen, Notizen und Reflexionen speichert die App nur im Browser deines Geräts. Die App selbst schickt nichts davon an einen Server.</p></div>
+  <div class="card"><h3>Sicher arbeiten</h3><p style="margin:0">Statt Klarnamen Kürzel verwenden. Regelmäßig eine Sicherungsdatei speichern, damit beim Gerätewechsel nichts verloren geht.</p></div>
+ </div>
+</section>
+
+<footer class="foot">
+ <p style="margin:0 0 .4rem"><b>Sport GS</b> · Stand Dezember 2026 · © 2026 Felix Spee, Fachleitung Sport. Alle Rechte vorbehalten, Nutzung im eigenen Unterricht erlaubt, Weitergabe nur unverändert. Erstellt mit KI-Unterstützung.</p>
+ <p style="margin:0 0 .4rem">Die Stunden sind Planungsvorschläge. Sie müssen an Lerngruppe, Halle und Sicherheitslage angepasst werden.</p>
+ <p style="margin:0">Behörde für Schule und Berufsbildung. (2022a). <i>Bildungsplan Grundschule: Sport</i>. Freie und Hansestadt Hamburg. · Behörde für Schule und Berufsbildung. (2022c). <i>Bildungsplan Grundschule: Teil C. Leistungsbewertung</i>. Freie und Hansestadt Hamburg. · Fridtjof-Nansen-Grundschule. (o. J.). <i>Fachcurriculum Sport</i> [Unveröffentlichtes schulinternes Dokument].</p>
+</footer>
+</main>
+</body></html>
