@@ -1,0 +1,9 @@
+{
+  "name": "Tafelkiste",
+  "short_name": "Tafelkiste",
+  "start_url": "/#/kiste",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#2d6a4f",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

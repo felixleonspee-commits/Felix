@@ -1,0 +1,14 @@
+{
+  "name": "tafelkiste",
+  "version": "1.0.0",
+  "description": "Werkzeuge und Spiele für den Unterricht. Die Klasse macht per Code mit, ohne Konto.",
+  "private": true,
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
