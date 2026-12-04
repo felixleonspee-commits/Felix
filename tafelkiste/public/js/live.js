@@ -1,5 +1,5 @@
 // Gerüst für Live-Werkzeuge: Raum anlegen, Code und QR zeigen, Zustand empfangen.
-import { h, api, qrSvg, joinUrl, toast, fullscreen, svg } from './lib.js';
+import { h, api, qrSvg, joinUrl, joinHost, toast, fullscreen, svg, serverAvailable, serverUrl, setServerUrl } from './lib.js';
 import { icon } from './icons.js';
 
 /** Bühne mit Vollbild-Knopf */
@@ -16,7 +16,7 @@ export function showBigQr(code) {
     h('div', null,
       svg(qrSvg(joinUrl(code))),
       h('div', { class: 'code' }, code),
-      h('p', { class: 'muted' }, `${location.host} → Code eingeben`)));
+      h('p', { class: 'muted' }, `${joinHost()} → Code eingeben`)));
   document.body.append(box);
   const esc = (e) => { if (e.key === 'Escape') { box.remove(); removeEventListener('keydown', esc); } };
   addEventListener('keydown', esc);
@@ -78,6 +78,8 @@ export function liveTool(root, opts) {
       }
     });
     side.append(form);
+    // Ohne Server (reine HTML-Version) erklären statt scheitern
+    serverAvailable().then((ok) => { if (!ok && side.contains(form)) side.prepend(noServerPanel(showSetup)); });
     content.replaceChildren(opts.intro ? opts.intro() : h('div', { class: 'waiting' },
       icon(opts.icon || 'kiste'), h('p', null, 'Runde einrichten und starten. Danach erscheint hier der Code für die Klasse.')));
     const first = form.querySelector('input,textarea');
@@ -96,7 +98,7 @@ export function liveTool(root, opts) {
         h('div', null,
           h('div', { class: 'muted small' }, 'Code für die Klasse'),
           h('div', { class: 'code' }, room.code.replace(/(\d{3})(\d{3})/, '$1 $2')),
-          h('div', { class: 'url' }, `${location.host} → Code eingeben`))),
+          h('div', { class: 'url' }, `${joinHost()} → Code eingeben`))),
       h('div', { class: 'row', style: { marginTop: '16px' } },
         status, h('span', { class: 'stat-row' }, h('span', null, count, ' Beiträge'))),
       h('div', { class: 'row', style: { marginTop: '14px' } },
@@ -182,4 +184,22 @@ export function studentBase(root, room, code, title) {
     },
     cleanup: unsub,
   };
+}
+
+/** Hinweis für die reine HTML-Version: Mitmach-Runden brauchen den Tafelkiste-Server. */
+export function noServerPanel(retry) {
+  const inp = h('input', { class: 'input', type: 'url', value: serverUrl(), placeholder: 'https://tafelkiste.meine-schule.de', 'aria-label': 'Server-Adresse' });
+  const msg = h('p', { class: 'small', style: { color: 'var(--danger)' } });
+  const btn = h('button', { class: 'btn sm', type: 'submit' }, 'Verbinden');
+  return h('div', { class: 'panel stack', style: { borderColor: 'var(--ochre)', background: 'var(--ochre-soft)' } },
+    h('h2', null, 'Dafür braucht es einen Server'),
+    h('p', { class: 'small' }, 'Diese Seite läuft als reine HTML-Version. Glücksrad, Timer, Rätsel und die anderen Werkzeuge ohne Code funktionieren so. Damit die Klasse per Code mitmachen kann, muss irgendwo der Tafelkiste-Server laufen, zum Beispiel auf einem Schulrechner.'),
+    h('form', { class: 'stack', onsubmit: async (e) => {
+      e.preventDefault();
+      setServerUrl(inp.value);
+      btn.disabled = true; msg.textContent = '';
+      if (await serverAvailable()) { toast('Server verbunden.'); retry(); }
+      else { msg.textContent = inp.value.trim() ? 'Unter dieser Adresse antwortet kein Tafelkiste-Server.' : 'Bitte eine Adresse eingeben.'; btn.disabled = false; }
+    } },
+    h('div', { class: 'field' }, h('span', { class: 'label' }, 'Server-Adresse (falls vorhanden)'), inp), msg, btn));
 }

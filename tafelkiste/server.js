@@ -136,6 +136,7 @@ async function api(req, res, url) {
   const ip = req.socket.remoteAddress || '?';
   const parts = url.pathname.split('/').filter(Boolean); // ['api','rooms',code?,action?]
 
+  if (parts[1] === 'health') return send(res, 200, { tafelkiste: true });
   if (req.method === 'POST' && !allowed(ip)) return send(res, 429, { error: 'Zu viele Anfragen. Kurz warten.' });
 
   // Raum anlegen
@@ -234,7 +235,14 @@ function serveStatic(req, res, url) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
-    if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+    if (url.pathname.startsWith('/api/')) {
+      // Erlaubt, dass eine HTML-Version auf einer anderen Adresse (z. B. GitHub Pages) diesen Server nutzt
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+      return await api(req, res, url);
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     serveStatic(req, res, url);
   } catch (e) {

@@ -1,5 +1,5 @@
 // Gemeinsame Helfer für alle Werkzeuge.
-import qrcode from '/vendor/qrcode.mjs';
+import qrcode from '../vendor/qrcode.mjs';
 
 // UTF-8 statt Latin-1, damit Umlaute im QR-Code stimmen.
 qrcode.stringToBytes = (s) => Array.from(new TextEncoder().encode(s));
@@ -93,14 +93,27 @@ export function download(filename, content, type = 'text/plain') {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
+/** @font-face-Regeln der Seite mit absoluten Adressen, fürs Druckfenster */
+function fontFaces() {
+  let css = '';
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try { rules = sheet.cssRules; } catch { continue; }
+    for (const r of rules) {
+      if (r.constructor.name !== 'CSSFontFaceRule') continue;
+      css += r.cssText.replace(/url\(["']?([^"')]+)["']?\)/g, (m, u) => (u.startsWith('data:') ? m : `url("${new URL(u, sheet.href || document.baseURI).href}")`)) + '\n';
+    }
+  }
+  return css;
+}
+
 /** Druckfenster mit eigenem HTML öffnen */
 export function printHtml(title, bodyHtml, extraCss = '') {
   const w = window.open('', '_blank');
   if (!w) { toast('Bitte Pop-ups für den Druck erlauben.'); return; }
   w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(title)}</title>
   <style>
-    @font-face { font-family: 'Outfit'; src: url('${location.origin}/fonts/outfit-latin-400-normal.woff2'); font-weight: 400; }
-    @font-face { font-family: 'Outfit'; src: url('${location.origin}/fonts/outfit-latin-600-normal.woff2'); font-weight: 600; }
+    ${fontFaces()}
     body { font-family: Outfit, system-ui, sans-serif; color: #111; margin: 18mm; }
     h1 { font-size: 22pt; margin: 0 0 4pt; } .sub { color: #555; margin: 0 0 14pt; }
     .page-break { break-before: page; }
@@ -122,7 +135,35 @@ export function qrSvg(text, { margin = 2, dark = '#1d2320' } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="${dark}"/></svg>`;
 }
 
-export function joinUrl(code) { return `${location.origin}/#/c/${code}`; }
+// --- Server für Mitmach-Werkzeuge -------------------------------------------
+// Standard: derselbe Server, der die Seite ausliefert. Läuft die Seite als reine
+// HTML-Datei (GitHub Pages, Doppelklick), kann man eine Server-Adresse hinterlegen.
+const serverStore = store('server', '');
+export function serverUrl() {
+  const meta = document.querySelector('meta[name="tafelkiste-server"]')?.content || '';
+  return (serverStore.get() || meta || '').trim().replace(/\/+$/, '');
+}
+export function setServerUrl(url) { serverStore.set(String(url || '').trim()); serverCheck = null; }
+let serverCheck = null;
+/** Prüft einmal, ob ein Tafelkiste-Server erreichbar ist. */
+export function serverAvailable() {
+  if (!serverCheck) {
+    if (location.protocol === 'file:' && !serverUrl()) return (serverCheck = Promise.resolve(false));
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 3000);
+    serverCheck = fetch(serverUrl() + '/api/health', { signal: ctl.signal, cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null)).then((j) => !!(j && j.tafelkiste)).catch(() => false)
+      .finally(() => clearTimeout(t));
+  }
+  return serverCheck;
+}
+
+/** Link für die Klasse. Mit externem Server zeigt er auf den Server, der die App selbst ausliefert. */
+export function joinUrl(code) {
+  const base = serverUrl() || location.href.split('#')[0];
+  return `${base.replace(/\/+$/, '')}/#/c/${code}`;
+}
+export function joinHost() { try { return new URL(joinUrl('0')).host; } catch { return location.host; } }
 
 export function fullscreen(el) {
   if (document.fullscreenElement) document.exitFullscreen();
@@ -134,7 +175,7 @@ export function fullscreen(el) {
 async function call(method, url, body) {
   let res;
   try {
-    res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    res = await fetch(serverUrl() + url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   } catch {
     throw new Error('Keine Verbindung zum Server.');
   }
@@ -148,7 +189,7 @@ export const api = {
   submit: (code, data) => call('POST', `/api/rooms/${encodeURIComponent(code)}/submit`, { clientId: clientId(), data }),
   admin: (code, key, action, extra = {}) => call('POST', `/api/rooms/${encodeURIComponent(code)}/admin`, { key, action, ...extra }),
   subscribe(code, onState, onError) {
-    const es = new EventSource(`/api/rooms/${encodeURIComponent(code)}/events`);
+    const es = new EventSource(serverUrl() + `/api/rooms/${encodeURIComponent(code)}/events`);
     es.onmessage = (e) => { try { onState(JSON.parse(e.data)); } catch { /* ignorieren */ } };
     es.onerror = () => onError && onError();
     return () => es.close();

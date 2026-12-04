@@ -14,6 +14,23 @@ PORT=3000 node server.js
 
 Damit Handys und iPads im Schulnetz mitmachen können, muss der Rechner für sie erreichbar sein. Das Mikrofon (Lautstärke, Flüsterwiese) funktioniert im Browser nur über HTTPS oder auf `localhost`. Für den echten Betrieb gehört der Server also hinter einen Reverse Proxy mit Zertifikat, zum Beispiel Caddy oder nginx.
 
+## Als einzelne HTML-Datei
+
+```bash
+npm install       # holt esbuild, nur zum Bauen nötig
+npm run build     # schreibt dist/index.html
+```
+
+Die Datei enthält alles: Skripte, Gestaltung, Schrift und Icon. Sie läuft per Doppelklick, auf GitHub Pages oder auf jedem Webspace. Alle Werkzeuge an der Tafel, die Arbeitsblätter, die Organisation und die Spiele funktionieren so ohne Server.
+
+Die sieben Mitmach-Werkzeuge brauchen weiter `server.js`, weil dort die Beiträge der Geräte zusammenlaufen. Findet die HTML-Version keinen Server, erklärt sie das im Werkzeug und bietet ein Feld für die Server-Adresse an. Die Adresse merkt sich der Browser. Der Server erlaubt dafür Anfragen von fremden Adressen (CORS). Der Code-Link für die Klasse zeigt dann auf den Server, die Schülerseite kommt also von dort.
+
+Eine feste Adresse lässt sich auch vor dem Bauen in `public/index.html` eintragen:
+
+```html
+<meta name="tafelkiste-server" content="https://tafelkiste.meine-schule.de">
+```
+
 ## Was drin ist
 
 | Bereich | Werkzeuge |
@@ -35,6 +52,7 @@ Damit Handys und iPads im Schulnetz mitmachen können, muss der Rechner für sie
 
 ```
 server.js              Statische Dateien und Raum-API (Server-Sent Events)
+build.mjs              Baut dist/index.html als einzelne Datei
 public/index.html      Einstieg
 public/css/style.css   Gestaltung
 public/js/app.js       Routing, Startseite, Übersicht, Code-Eingabe, Schülersicht

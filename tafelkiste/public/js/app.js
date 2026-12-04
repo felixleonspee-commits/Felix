@@ -1,5 +1,5 @@
 // Einstieg: Routing per Hash, Startseite, Übersicht, Code-Eingabe, Schülersicht.
-import { h, $, api, toast } from './lib.js';
+import { h, $, api, toast, serverAvailable } from './lib.js';
 import { icon } from './icons.js';
 import { TOOLS, CATEGORIES, LIVE_TYPES, loadTool } from './tools/index.js';
 
@@ -132,10 +132,13 @@ function dashboard() {
     for (const c of CATEGORIES) {
       if (cat !== 'alle' && cat !== c.id) continue;
       const list = TOOLS.filter((t) => t.cat === c.id);
-      body.append(h('section', { class: 'cat-block' }, h('h2', null, c.name), h('p', null, c.desc), toolGrid(list)));
+      const note = c.id === 'live' && noServer ? h('p', { class: 'pill', style: { marginBottom: '14px', background: 'var(--ochre-soft)' } }, 'In dieser HTML-Version ohne Server nicht nutzbar. Details im Werkzeug.') : null;
+      body.append(h('section', { class: 'cat-block' }, h('h2', null, c.name), h('p', null, c.desc), note, toolGrid(list)));
     }
   }
+  let noServer = false;
   draw();
+  serverAvailable().then((ok) => { if (!ok) { noServer = true; draw(); } });
   main.replaceChildren(h('div', { class: 'wrap' },
     h('div', { class: 'dash-head' },
       h('div', null, h('h1', null, 'Werkzeuge'), h('p', null, 'Antippen und loslegen. Werkzeuge mit Code brauchen eine Verbindung zum Server.')),
