@@ -175,7 +175,7 @@ ol.steplist{padding-left:22px}ol.steplist li{padding:8px 10px;border-radius:8px;
 #toast.on{opacity:1;transform:translate(-50%,0)}
 footer{border-top:1px solid var(--line);background:#fff;padding:20px;text-align:center;font-size:13.5px;color:var(--muted)}
 footer b{color:var(--navy)}
-@media (max-width:960px){.sgrid{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.timer{display:none}.mods{grid-template-columns:1fr}.glasl{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){.sgrid{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.timer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px}.timer h3,.timer label{display:none}.timer .clock{font-size:26px;margin:0}.timer .row{flex-wrap:nowrap}.mods{grid-template-columns:1fr}.glasl{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.cite{white-space:normal}.topnav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0}.topnav button{flex:0 0 auto}#app{padding:16px 14px 50px}h1{font-size:30px}.hero{padding:22px}.grid2,.mpick,.mbody{grid-template-columns:1fr}.glasl{grid-template-columns:1fr}.topnav button{padding:6px 7px;font-size:13px}.brand small{display:none}.top{padding:8px 12px;flex-wrap:wrap}.prow{grid-template-columns:1fr 1fr 40px}ul.sess li{flex-direction:column;align-items:flex-start}.lead{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1347,7 +1347,7 @@ function vSetup() {
   <section class="card start"><h2>Diktat</h2>
   <p>Das Diktat startet mit der Sitzung. Der Text wird der jeweiligen Phase zugeordnet und landet am Ende im Protokoll. Audio wird nicht gespeichert.</p>
   <p class="small muted">Wenn Ihr Browser die Sprache nur online erkennen kann, fragt das Tool vorher nach ${cite("mdn")}.</p>
-  <label class="chk"><input type="checkbox" id="s_dict" checked> Diktat beim Start einschalten</label>
+  <label class="chk"><input type="checkbox" id="s_dict" checked> Diktat beim Start einschalten. Vorher fragt das Tool, ob alle einverstanden sind.</label>
   <div class="row"><button class="btn primary lg" data-act="start">${micSvg()} Sitzung starten</button></div></section>`;
 }
 function pRow(p, i, f) {
@@ -1399,7 +1399,7 @@ function field(x, v, s) {
   if (x.ty === "adapt") { const sel = Array.isArray(v) ? v : []; return `<div class="fld"><span>${x.l}</span>${ADAPT.map(g => `<div class="agrp"><h4>${g.g}</h4>${g.items.map(it => `<label class="chk"><input type="checkbox" data-adapt="${esc(it[0])}" ${sel.includes(it[0]) ? "checked" : ""}> ${it[0]} <span class="small muted">${cite(it[1])}</span></label>`).join("")}</div>`).join("")}</div>`; }
   return "";
 }
-function setNote(fid, val) { const s = S(view.id); const p = FLOWS[s.flow].phases[s.phase]; (s.notes[p.id] ||= {})[fid] = val; s.updated = Date.now(); save(); }
+function setNote(fid, val) { const s = S(view.id); const p = FLOWS[s.flow].phases[s.phase]; (s.notes[p.id] ||= {})[fid] = val; if (fid === "ok") s.consent = !!val; s.updated = Date.now(); save(); }
 
 /* ===== Timer ===== */
 const T = { left: 0, run: false, h: null, key: "" };
@@ -1432,52 +1432,92 @@ if (window.claude && typeof window.claude.use === "function") {
 }
 function startClaude(s) {
   D.engine = "claude"; D.sid = s.id; D.local = false; D.msg = ""; D.on = true;
-  CD.start({ language: "de" }).catch(e => { D.on = false; D.msg = reasonMsg(e && e.code) || "Diktat konnte nicht starten."; updDict(); });
-  updDict();
+  CD.start({ language: "de" }).catch(e => { D.on = false; D.msg = reasonMsg(e && e.code) || "Diktat konnte nicht starten."; wakeOff(); updDict(); });
+  wakeOn(); updDict();
 }
 function micSvg() { return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`; }
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = (() => { try { return !!navigator.standalone || matchMedia("(display-mode: standalone)").matches; } catch (e) { return false; } })();
+const IOS_HELP = "Auf iPhone und iPad braucht das Diktat die Diktierfunktion von Apple: Einstellungen › Allgemein › Tastatur › „Diktierfunktion aktivieren“. Erlauben Sie außerdem das Mikrofon für diese Seite.";
+const IOS_APP_HELP = " In der App vom Home-Bildschirm lässt Apple die Spracherkennung nicht zuverlässig zu. Klappt es dort nicht, öffnen Sie den Beratungsraum für das Diktat in Safari.";
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r("__timeout"), ms))]);
 async function localStatus() {
   if (!SR) return "none";
   if (typeof SR.available !== "function") return "unknown";
-  try { return await SR.available({ langs: ["de-DE"], processLocally: true }); } catch (e) { return "unknown"; }
+  try { const r = await withTimeout(SR.available({ langs: ["de-DE"], processLocally: true }), 5000); return r === "__timeout" ? "unknown" : r; } catch (e) { return "unknown"; }
+}
+/* Bildschirm wach halten, solange das Diktat läuft */
+let WL = null;
+async function wakeOn() { try { if (!WL && navigator.wakeLock && document.visibilityState === "visible") { WL = await navigator.wakeLock.request("screen"); WL.addEventListener("release", () => { WL = null; }); } } catch (e) { WL = null; } }
+function wakeOff() { try { WL && WL.release(); } catch (e) {} WL = null; }
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !D.on) return;
+  wakeOn();
+  if (D.engine === "native" && D.rec && !D.running) restartRec(D.rec, true);
+});
+function askConsent() {
+  modal(`<h2>Sind alle mit dem Diktat einverstanden?</h2><p>Das Diktat schreibt mit, was in der Runde gesagt wird. Starten Sie es erst, wenn alle Anwesenden zugestimmt haben. Audio wird nicht gespeichert.</p>
+  <div class="row"><button class="btn primary" data-act="consentyes">${micSvg()} Alle stimmen zu: Diktat starten</button><button class="btn ghost" data-act="mclose">Ohne Diktat weiter</button></div>`);
 }
 function dictStart() {
   const s = S(view.id); if (!s || D.busy) return;
+  if (!s.consent) { askConsent(); return; }
   if (s.cloudOk === "claude" && CD) { startClaude(s); return; }
   nativeStart(s);
 }
+const FATAL = { "not-allowed": 1, "service-not-allowed": 1, "audio-capture": 1, "network": 1, "language-not-supported": 1, "bad-grammar": 1 };
+function errMsg(code, local) {
+  if (code === "not-allowed" || code === "service-not-allowed") return isIOS ? IOS_HELP + (isStandalone ? IOS_APP_HELP : "") : "Das Mikrofon ist nicht freigegeben. Erlauben Sie den Zugriff über das Symbol in der Adresszeile und starten Sie das Diktat erneut.";
+  if (code === "audio-capture") return "Kein Mikrofon gefunden, oder eine andere App nutzt es gerade. Prüfen Sie das Mikrofon und starten Sie das Diktat erneut.";
+  if (code === "network") return local ? "Die Erkennung wurde unterbrochen. Bitte erneut starten." : "Die Online-Erkennung ist nicht erreichbar. Prüfen Sie die Internetverbindung.";
+  if (code === "language-not-supported") return "Deutsch wird hier nicht unterstützt.";
+  return "Die Spracherkennung hat einen Fehler gemeldet (" + code + ").";
+}
+function stopWith(msg) { D.on = false; D.running = false; D.interim = ""; const r = D.rec; D.rec = null; try { r && r.abort(); } catch (e) {} D.msg = msg; wakeOff(); updDict(); }
+function restartRec(rec, now) {
+  const t = Date.now(); D.restarts = (D.restarts || []).filter(x => t - x < 20000); D.restarts.push(t);
+  if (D.restarts.length > 6) { stopWith("Das Diktat ist mehrmals hintereinander abgebrochen. Prüfen Sie Mikrofon und Verbindung und starten Sie es dann neu."); return; }
+  setTimeout(() => { if (!D.on || D.rec !== rec || D.running) return; try { rec.start(); D.running = true; } catch (e) { stopWith(isIOS ? "Das Diktat wurde unterbrochen. Tippen Sie auf „Diktat starten“, um weiterzumachen." : "Das Diktat wurde unterbrochen. Bitte erneut starten."); } }, now ? 0 : 300);
+}
 async function nativeStart(s) {
-  if (!SR || inFrame) { if (CD) { cloudDialog(); return; } D.msg = inFrame ? "In dieser eingebetteten Ansicht ist das Mikrofon gesperrt. Laden Sie die HTML-Datei herunter und öffnen Sie sie in Chrome oder Edge." : "Dieser Browser bietet keine Spracherkennung. Schreiben Sie bitte in den Feldern mit. Gut geeignet sind aktuelle Versionen von Chrome oder Edge."; updDict(); return; }
+  if (!SR || inFrame) { if (CD) { cloudDialog(); return; } D.msg = inFrame ? "In dieser eingebetteten Ansicht ist das Mikrofon gesperrt. Öffnen Sie den Beratungsraum in einem eigenen Browser-Tab." : "Dieser Browser bietet keine Spracherkennung. Schreiben Sie bitte in den Feldern mit. Am besten geeignet ist Chrome am Computer."; updDict(); return; }
   D.busy = true; D.msg = "Prüfe, ob die Erkennung lokal laufen kann …"; updDict();
-  let local = false; const av = await localStatus();
+  let local = false, note = ""; const av = await localStatus();
   if (av === "available") local = true;
   else if (av === "downloadable" || av === "downloading") {
-    D.msg = "Das deutsche Sprachpaket wird einmalig auf diesem Gerät installiert …"; updDict();
-    try { local = !!(await SR.install({ langs: ["de-DE"], processLocally: true })); } catch (e) { local = false; }
+    D.msg = "Das deutsche Sprachpaket wird einmalig auf diesem Gerät geladen. Das dauert höchstens eine halbe Minute …"; updDict();
+    let r; try { r = await withTimeout(SR.install({ langs: ["de-DE"], processLocally: true }), 30000); } catch (e) { r = false; }
+    if (r === true) local = true;
+    else note = r === "__timeout" ? "Das Sprachpaket lädt noch im Hintergrund. Versuchen Sie es in ein paar Minuten erneut, dann läuft die Erkennung lokal." : "Das Sprachpaket ließ sich nicht laden.";
   }
   D.busy = false;
-  if (!local && s.cloudOk !== "browser") { D.msg = ""; updDict(); cloudDialog(); return; }
+  if (!local && s.cloudOk !== "browser") { D.msg = note; updDict(); cloudDialog(); return; }
   const rec = new SR(); rec.lang = "de-DE"; rec.continuous = true; rec.interimResults = true;
   if (local) { try { rec.processLocally = true; } catch (e) {} }
+  rec.onstart = () => { D.running = true; };
   rec.onresult = e => {
     let interim = "";
     for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) addSeg(r[0].transcript); else interim += r[0].transcript; }
     D.interim = interim; updDictLive();
   };
-  rec.onerror = e => {
-    if (e.error === "not-allowed" || e.error === "service-not-allowed") { D.on = false; D.msg = "Das Mikrofon ist nicht freigegeben. Erlauben Sie den Zugriff in der Adresszeile. In einer eingebetteten Vorschau kann das gesperrt sein; öffnen Sie das Tool dann in einem eigenen Tab."; }
-    else if (e.error === "network") { D.on = false; D.msg = "Die Online-Erkennung ist nicht erreichbar."; }
-    else if (e.error === "language-not-supported") { D.on = false; D.msg = "Deutsch wird für die lokale Erkennung hier nicht unterstützt."; }
-    updDict();
-  };
-  rec.onend = () => { if (D.on && D.rec === rec) { try { rec.start(); } catch (e) { D.on = false; updDict(); } } else updDict(); };
-  D.rec = rec; D.engine = "native"; D.sid = s.id; D.local = local; D.on = true; D.msg = "";
-  try { rec.start(); } catch (e) { D.on = false; D.msg = "Start nicht möglich: " + e.message; }
+  rec.onerror = e => { if (D.rec === rec && FATAL[e.error]) stopWith(errMsg(e.error, local)); };
+  rec.onend = () => { if (D.rec !== rec) return; D.running = false; if (D.on) { if (document.visibilityState === "visible") restartRec(rec); } else updDict(); };
+  D.rec = rec; D.engine = "native"; D.sid = s.id; D.local = local; D.on = true; D.msg = note; D.restarts = []; D.lastFin = "";
+  try { rec.start(); D.running = true; } catch (e) { D.on = false; D.rec = null; D.msg = "Start nicht möglich: " + e.message; }
+  if (D.on) wakeOn();
   updDict();
 }
-function dictStop() { D.on = false; D.interim = ""; if (D.engine === "claude" && CD) { CD.stop().catch(() => {}); } try { D.rec && D.rec.stop(); } catch (e) {} D.rec = null; updDict(); }
+function dictStop() { D.on = false; D.running = false; D.interim = ""; if (D.engine === "claude" && CD) { CD.stop().catch(() => {}); } const r = D.rec; D.rec = null; try { r && r.stop(); } catch (e) {} wakeOff(); updDict(); }
 function addSeg(txt) {
   txt = (txt || "").trim(); if (!txt) return;
+  /* doppelte Endergebnisse abfangen (bekannt von Chrome auf Android) */
+  const now = Date.now(), prev = D.lastFin || "";
+  if (prev && now - (D.lastFinT || 0) < 8000) {
+    const a = txt.toLowerCase(), b = prev.toLowerCase();
+    if (a === b) return;
+    if (a.startsWith(b)) { const rest = txt.slice(prev.length).trim(); D.lastFin = txt; D.lastFinT = now; if (!rest) return; txt = rest; }
+    else { D.lastFin = txt; D.lastFinT = now; }
+  } else { D.lastFin = txt; D.lastFinT = now; }
   const s = S(D.sid); if (!s) return; const p = FLOWS[s.flow].phases[s.phase];
   const last = s.tr[s.tr.length - 1];
   if (last && last.p === p.id && last.s === D.speaker && Date.now() - last.t < 6000 && !/[.!?]$/.test(last.x)) { last.x += " " + txt; last.t = Date.now(); s.updated = Date.now(); save(); updDictLive(true); return; }
@@ -1488,8 +1528,8 @@ function cloudDialog() {
   const viaClaude = !!CD, viaBrowser = !!SR && !inFrame;
   modal(`<h2>Lokale Erkennung nicht verfügbar</h2>
    <p>${inFrame ? "In dieser Ansicht in Claude kann das Tool die Sprache nicht auf Ihrem Gerät erkennen." : "Ihr Browser kann Deutsch hier nicht auf dem Gerät selbst erkennen."} Diktieren ist trotzdem möglich, dann aber online:</p>
-   <ul>${viaClaude ? `<li><b>Über Claude:</b> Die Sprache wird mit dem Sprachdienst von Anthropic in Text umgewandelt, wie beim Diktat im Claude-Chat. Die Seite erhält nur Text, kein Audio.</li>` : ""}${viaBrowser ? `<li><b>Über den Browser:</b> Der Browser schickt das Audio an den Server seines Herstellers, bei Chrome an Google ${cite("mdn")}.</li>` : ""}</ul>
-   <p>Der Text wird in beiden Fällen nur in diesem Browser gespeichert. Für eine Erkennung ganz ohne Internet öffnen Sie die HTML-Datei des Tools in einer aktuellen Version von Chrome oder Edge.</p>
+   <ul>${viaClaude ? `<li><b>Über Claude:</b> Die Sprache wird mit dem Sprachdienst von Anthropic in Text umgewandelt, wie beim Diktat im Claude-Chat. Die Seite erhält nur Text, kein Audio.</li>` : ""}${viaBrowser ? `<li><b>Über den Browser:</b> Der Browser schickt das Audio an den Server seines Herstellers, bei Chrome an Google, bei Safari an Apple ${cite("mdn")}.</li>` : ""}</ul>
+   <p>Der Text wird ${viaClaude && viaBrowser ? "in beiden Fällen " : ""}nur in diesem Browser gespeichert. Ganz ohne Internet diktieren Sie am Computer mit einer aktuellen Version von Chrome, sobald das deutsche Sprachpaket installiert ist.</p>${isIOS ? `<p class="small">${IOS_HELP}${isStandalone ? IOS_APP_HELP : ""}</p>` : ""}
    <p>In Fallberatungen fallen vertrauliche Inhalte an. Klären Sie in der Runde, ob die Online-Erkennung in Ordnung ist.</p>
    <div class="row"><button class="btn primary" data-act="mclose">Ohne Diktat weiter</button>${viaClaude ? `<button class="btn ghost" data-act="cloudok" data-via="claude">Über Claude diktieren</button>` : ""}${viaBrowser ? `<button class="btn ghost" data-act="cloudok" data-via="browser">Online über den Browser</button>` : ""}</div>`);
 }
@@ -1499,6 +1539,7 @@ function updDict() {
   box.innerHTML = `<div class="hd"><h3>Diktat</h3><span class="badge ${D.on ? (D.local ? "ok" : "warn") : ""}">${D.on ? (D.local ? "läuft · lokal" : D.engine === "claude" ? "läuft · über Claude" : "läuft · online") : "aus"}</span></div>
    <button class="btn ${D.on ? "rec" : "primary"} wide" data-act="${D.on ? "dstop" : "dstart"}" ${D.busy ? "disabled" : ""}>${micSvg()} ${D.on ? "Diktat anhalten" : "Diktat starten"}</button>
    ${D.msg ? `<p class="note warn small">${esc(D.msg)}</p>` : ""}
+   ${D.on ? `<p class="small muted">${navigator.wakeLock ? "Der Bildschirm bleibt an, solange das Diktat läuft. Bleiben Sie in dieser Ansicht." : "Bitte den Bildschirm nicht sperren und die App nicht wechseln, sonst stoppt das Diktat."}</p>` : (isIOS && !D.msg ? `<p class="small muted">iPhone und iPad: Die Diktierfunktion von Apple muss eingeschaltet sein (Einstellungen › Allgemein › Tastatur).</p>` : "")}
    ${people.length ? `<div class="spk"><span class="small muted">Es spricht:</span>${[{ k: "" }, ...people].map(p => `<button class="chip ${D.speaker === p.k ? "on" : ""}" data-act="spk" data-k="${esc(p.k)}">${p.k ? esc(p.k) : "offen"}</button>`).join("")}</div>` : ""}
    <div class="live" id="live"></div>
    <form class="addline" data-act="addline"><input id="addl" placeholder="Zeile von Hand ergänzen"><button class="btn small">+</button></form>`;
@@ -1644,9 +1685,11 @@ function vPrivacy() {
   <p>Alle Eingaben, Notizen und Transkripte speichert das Tool im Speicher dieses Browsers auf diesem Gerät. Es gibt keinen Server und kein Konto. Das Protokoll verlässt das Gerät nur, wenn Sie das PDF oder die Sicherung selbst weitergeben.</p>
   <p>Löschen Sie den Browserverlauf mit „Website-Daten“, sind die Sitzungen weg. Laden Sie deshalb bei Bedarf eine Sicherung herunter.</p></section>
   <section class="card"><h2>Diktat</h2>
-  <p>Das Tool nutzt die Spracherkennung des Browsers und verlangt dabei die Verarbeitung auf dem Gerät. Aktuelle Versionen von Chrome und Edge können Deutsch lokal erkennen, nachdem einmalig ein Sprachpaket geladen wurde ${cite("mdn")}. Audio wird nie gespeichert.</p>
-  <p>Kann das Tool nicht lokal erkennen, fragt es, bevor eine Online-Erkennung startet. Wird das Tool in Claude geöffnet, ist das die Spracherkennung von Anthropic; die Seite erhält dann nur Text. Geöffnet als Datei im Browser ginge das Audio an den Hersteller des Browsers. Voreingestellt ist immer: ohne Diktat weiterarbeiten.</p>
-  <p>Ganz ohne Internet diktieren Sie, wenn Sie die HTML-Datei des Tools in einer aktuellen Version von Chrome oder Edge öffnen und das deutsche Sprachpaket einmalig installiert ist.</p></section>
+  <p>Das Tool nutzt die Spracherkennung des Browsers und verlangt dabei die Verarbeitung auf dem Gerät. Chrome am Computer (Windows, Mac, Linux) kann Deutsch lokal erkennen, nachdem einmalig ein Sprachpaket geladen wurde ${cite("mdn")}. Edge bietet das bisher nur in Testversionen; Chrome auf Android sowie Safari auf iPhone, iPad und Mac erkennen online. Audio wird nie gespeichert.</p>
+  <p>Kann das Tool nicht lokal erkennen, fragt es, bevor eine Online-Erkennung startet. Wird das Tool in Claude geöffnet, ist das die Spracherkennung von Anthropic; die Seite erhält dann nur Text. Im Browser oder in der App ginge das Audio an den Hersteller des Browsers, bei Chrome an Google, bei Safari an Apple. Voreingestellt ist immer: ohne Diktat weiterarbeiten.</p>
+  <p>Ganz ohne Internet diktieren Sie am Computer mit einer aktuellen Version von Chrome, sobald das deutsche Sprachpaket installiert ist.</p>
+  <p>Auf iPhone und iPad braucht das Diktat die Diktierfunktion von Apple (Einstellungen › Allgemein › Tastatur). In der App vom Home-Bildschirm lässt Apple die Spracherkennung nicht zuverlässig zu; klappt es dort nicht, nutzen Sie für das Diktat Safari.</p>
+  <p>Vor dem ersten Diktat einer Sitzung fragt das Tool, ob alle Anwesenden einverstanden sind. Solange es läuft, hält es den Bildschirm wach, wenn der Browser das erlaubt.</p></section>
   <section class="card"><h2>Gesundheitsdaten</h2><p>Antworten aus dem Bereich Lehrkräftegesundheit sind besonders schützenswert. Sie bleiben wie alles andere nur auf diesem Gerät und lassen sich dort getrennt löschen (Lehrkräftegesundheit, Reiter „Hilfe und Daten“).</p></section>
   ${window.FS_PWA ? `<section class="card"><h2>Als App auf dem Gerät</h2><p>Das Tool wird über GitHub Pages ausgeliefert. Beim Laden der Seite speichert GitHub aus Sicherheitsgründen die IP-Adresse ${cite("ghpages")}. Ihre Eingaben werden dabei nicht übertragen. Wie Sie das Tool als App speichern, steht in der <a href="anleitung.html">Anleitung</a>.</p></section>` : ""}
   <section class="card"><h2>Gute Praxis</h2><ul class="check"><li>Alle Anwesenden stimmen dem Diktat zu.</li><li>Schüler:innen, Eltern und Kolleg:innen erscheinen nur mit Kürzel.</li><li>Vor dem Export die Funktion „anonymisieren“ nutzen.</li><li>Auf geteilten Geräten Sitzungen nach dem Export löschen.</li><li>Gesundheitsdaten wie Diagnosen nur mit Einverständnis der Familie notieren.</li></ul></section>`;
@@ -1686,7 +1729,8 @@ document.addEventListener("click", async e => {
     case "proto": go({ name: "proto", id: b.dataset.id }); break;
     case "del": { const id = b.dataset.id; ask("Diese Sitzung löschen?", "Löschen", () => { DB.sessions = DB.sessions.filter(x => x.id !== id); saveNow(); render(); }); break; }
     case "yes": { const fn = pending; pending = null; mclose(); fn && fn(); break; }
-    case "phase": { s.phase = +b.dataset.i; s.updated = Date.now(); save(); const was = D.on; render(); if (was) updDict(); break; }
+    case "phase": { s.phase = +b.dataset.i; s.updated = Date.now(); D.interim = ""; save(); const was = D.on; render(); if (was) updDict(); break; }
+    case "consentyes": { mclose(); s.consent = true; const f0 = FLOWS[s.flow].phases[0]; if (f0.f.some(x => x.id === "ok")) (s.notes[f0.id] ||= {}).ok = true; s.updated = Date.now(); saveNow(); render(); dictStart(); break; }
     case "finish": s.done = true; save(); dictStop(); go({ name: "proto", id: s.id }); break;
     case "tgo": timerToggle(); break;
     case "treset": T.left = FLOWS[s.flow].phases[s.phase].min * 60; updTimer(); break;
@@ -1698,7 +1742,7 @@ document.addEventListener("click", async e => {
     case "spk": D.speaker = b.dataset.k; updDict(); break;
     case "segdel": s.tr = s.tr.filter(t => t.id !== b.dataset.id); save(); updDictLive(); break;
     case "take": { const p = FLOWS[s.flow].phases[s.phase]; const txt = s.tr.filter(t => t.p === p.id).map(t => (t.s ? t.s + ": " : "") + t.x).join("\n"); if (!txt) { toast("In dieser Phase gibt es noch kein Diktat."); break; }
-      const ta = b.parentElement.querySelector("textarea"); ta.value = (ta.value ? ta.value + "\n" : "") + txt; setNote(b.dataset.f, ta.value); toast("Diktat übernommen."); break; }
+      const ta = b.parentElement.querySelector("textarea"); if (ta.value.includes(txt)) { toast("Das Diktat dieser Phase steht schon im Feld."); break; } ta.value = (ta.value ? ta.value + "\n" : "") + txt; setNote(b.dataset.f, ta.value); toast("Diktat übernommen."); break; }
     case "chip": { const box = b.closest("[data-chips]"); const one = box.dataset.one === "1";
       if (one) { const was = b.classList.contains("on"); box.querySelectorAll(".chip").forEach(c => c.classList.remove("on")); if (!was) b.classList.add("on"); }
       else b.classList.toggle("on");
