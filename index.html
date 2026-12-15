@@ -320,12 +320,21 @@ q.vli{display:block;quotes:none;margin:5px 0 0;padding:4px 8px;background:#eef6e
 .ndk .knum{background:#0f766e}.ndk .ksay{border-color:#0f766e;background:#f0fdfa}.ndk .kdot{border-color:#0f766e;color:#0f766e}.ndk .kdot[aria-current=true]{background:#0f766e;color:#fff}
 .mtab{overflow-x:auto}.mtab table{border-collapse:collapse;width:100%;font-size:.9rem}.mtab th,.mtab td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.mtab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 footer .byline{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #ddd6c4;font-size:.8rem;color:#5f5a4c}
+.tsghost{background:#fff!important;color:#0c4a6e!important;border-color:#fff!important}.tsbig{font-size:1.15rem;padding:12px 22px}.tsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:8px 0}
+.tscard{border:2px solid var(--c);border-radius:12px;overflow:hidden;background:#fff}.tshead{background:var(--c);color:#fff;padding:8px 12px;display:flex;flex-direction:column}.tshead b{font-size:1.1rem}.tshead span{font-size:.78rem;opacity:.9}
+.tsp{display:flex;align-items:center;border-top:1px solid #eee}.tsp.sel{background:#fef3c7}.tsn{flex:1;text-align:left;background:none;border:0;padding:8px 12px;font:inherit;cursor:pointer}.tspin{background:none;border:0;opacity:.25;cursor:pointer;padding:6px 10px;font-size:1rem}.tspin.on{opacity:1}
+.tsanim .tscard{animation:tsin .45s ease both}.tsanim .tscard:nth-child(2){animation-delay:.06s}.tsanim .tscard:nth-child(3){animation-delay:.12s}.tsanim .tscard:nth-child(4){animation-delay:.18s}@keyframes tsin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.tslist{display:grid;gap:4px;margin:8px 0}.tsrow{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #eee}.tsrow select{padding:4px;font:inherit;font-size:.85rem}.tsda{display:flex;gap:8px;align-items:center}.tsx{padding:4px 9px}
+.tsfull{position:fixed;inset:0;background:#0b1220;z-index:9999;overflow:auto;padding:24px}.tsclose{position:fixed;top:12px;right:12px;z-index:2}.tsfg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;margin-top:40px}.tsfc{background:var(--c);color:#fff;border-radius:16px;padding:18px}.tsfc h2{font-size:2.2rem;margin:0 0 10px}.tsfc p{font-size:1.7rem;margin:6px 0;font-weight:600}
+.tspk p{font-size:1.8rem;font-weight:700;margin:4px 0}
+@media(max-width:600px){.tsrow{grid-template-columns:1fr auto auto}.tsrow .tsx{grid-column:3}.tsfg{grid-template-columns:1fr 1fr}.tsfc h2{font-size:1.4rem}.tsfc p{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.tsanim .tscard{animation:none}}
 </style>
 <style>.zkb{margin-bottom:10px}.zkb h4{text-transform:none;letter-spacing:0;font-size:1rem;line-height:1.35}.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef6ef;font-size:.82rem;margin:2px 2px 2px 0}</style><style>.allf{width:100%;margin-top:12px;text-align:left}</style><style>.n26h{margin:26px 0 10px;font-size:1.08rem}.cnote.n26 p{margin:4px 0}</style></head>
 <body>
 <div class="wrap">
 <header class="top"><h1>Unterrichts<em>versuche</em> Sport</h1><p><span id="kl">Klasse 1–13</span> nach den Hamburger Bildungsplänen. <span id="etappe"></span></p></header>
-<nav class="mainnav" aria-label="Bereiche"><button data-nav="" aria-current="page">Unterrichtsversuche</button><button data-nav="curriculum">Schulcurriculum</button><button data-nav="methoden">Methoden und Rückmeldung</button><button data-nav="konflikte">Konflikte begleiten</button><button data-nav="nd">Neurodivergente Kinder</button><button data-nav="gruppen">Meine Lerngruppen</button><button data-nav="reflexion">Reflektiere herausfordernde Unterrichtssituationen</button><button data-nav="fallberatung">Kollegiale Fallberatung</button><button data-nav="hilfe">So geht's</button></nav>
+<nav class="mainnav" aria-label="Bereiche"><button data-nav="" aria-current="page">Unterrichtsversuche</button><button data-nav="curriculum">Schulcurriculum</button><button data-nav="methoden">Methoden und Rückmeldung</button><button data-nav="konflikte">Konflikte begleiten</button><button data-nav="nd">Neurodivergente Kinder</button><button data-nav="gruppen">Meine Lerngruppen</button><button data-nav="teams">Teams bilden</button><button data-nav="reflexion">Reflektiere herausfordernde Unterrichtssituationen</button><button data-nav="fallberatung">Kollegiale Fallberatung</button><button data-nav="hilfe">So geht's</button></nav>
 <main id="app"></main>
 <footer>Grundlage: Bildungspläne Sport der Freien und Hansestadt Hamburg (Grundschule 2022, Sekundarstufe I 2024, Studienstufe 2022). Die Unterrichtsversuche sind Planungsvorschläge und müssen an Lerngruppe, Halle und Sicherheitsvorgaben der eigenen Schule angepasst werden. Mit [prüfen] markierte Angaben bitte am Original kontrollieren.<span class="byline">© 2026 Felix Spee · Unterrichtsversuche Sport 1–13 · Stand 22.11.2026<br>Konzipiert und fachlich verantwortet von Felix Spee, erstellt mit KI-Unterstützung.<br>Alle Rechte vorbehalten. Nutzung im eigenen Unterricht erlaubt, Weitergabe nur unverändert und mit dieser Angabe.</span></footer>
 </div>
@@ -9705,7 +9714,7 @@ function lgGroup(g){cur.g=g;const ss=sOf(g.id),kids=active(g);
  const mx=`<table class="cov"><tr><th></th>${Object.keys(KB).map(k=>`<th title="${esc(KB[k][0])}">${k}</th>`).join('')}</tr>${Object.keys(BF).map(b=>`<tr><th>${b} ${esc(BF[b])}</th>${Object.keys(KB).map(k=>{const n=cov[b+'|'+k]||0;return `<td class="${n?'on':'off'}">${n||'·'}</td>`}).join('')}</tr>`).join('')}</table>`;
  const kr=kids.map(k=>{const st=kidStats(g,k);const last=ss.slice(0,6).reverse().map(s=>{const m=(s.marks||{})[k.id];return `<i class="chip${m&&m.f?' f':''}">${m?(m.f?'f':(m.s?symL(m.s):(m.n?esc(m.n):'·'))):'·'}</i>`}).join('');return `<button class="krow" data-nav="k/${g.id}/${k.id}"><b>${esc(k.name)}</b><span class="chips">${last}</span><span>${st.avg==null?'':'Ø '+avgL(st.avg)}</span><span>${st.fehlt?st.fehlt+'× gefehlt':''}</span><span class="go">Leistungen ansehen ›</span></button>`}).join('');
  const jump=[['lg-kinder','Kinder und Leistungen'],['lg-hist','Lernhistorie'],['lg-ueber','Überblick'],['lg-edit','Gruppe bearbeiten']].map(([i,t])=>`<button class="btn" data-to="${i}">${t}</button>`).join('');
- app.innerHTML=`<div class="bar"><button class="btn" data-nav="gruppen">← Alle Lerngruppen</button><span class="bar2" style="margin:0"><button class="btn" data-lg="free">Eigene Stunde eintragen</button><button class="btn" data-lg="csv">Tabelle (CSV)</button><button class="btn pri" data-lg="pdf">Übersicht als PDF</button></span></div>
+ app.innerHTML=`<div class="bar"><button class="btn" data-nav="gruppen">← Alle Lerngruppen</button><span class="bar2" style="margin:0"><button class="btn" data-lg="free">Eigene Stunde eintragen</button><button class="btn" data-nav="teams/g/${g.id}">Teams bilden</button><button class="btn" data-lg="csv">Tabelle (CSV)</button><button class="btn pri" data-lg="pdf">Übersicht als PDF</button></span></div>
  <div class="hero" style="--k:#17201c"><span class="lab">Lerngruppe ${esc(g.jahr||'')}</span><h1>${esc(g.name)}</h1><p>${kids.length} Kinder · ${ss.length} ${ss.length===1?'Stunde':'Stunden'} in der Lernhistorie</p></div>${lgWarn()}
  <nav class="jump" aria-label="Springen zu">${jump}</nav>
  ${SEC('WER · WIE','Kinder und Leistungen',kr?`<p class="prose">Tippe auf ein Kind, um alle Bewertungen, Noten, Notizen und den Verlauf zu sehen.</p><p class="legend"><b>So liest du eine Zeile:</b> Die Kästchen zeigen die letzten sechs Stunden, links die älteste. ${symL('++')} bis ${symL('--')} sind deine Zeichen, f heißt gefehlt, · heißt kein Eintrag. Ø ist der Durchschnitt aller Zeichen.</p>${kr}`:`<p class="prose">Noch keine Kinder eingetragen. Füge sie unten unter „Gruppe bearbeiten“ hinzu.</p>`,'lg-kinder')}
@@ -9747,14 +9756,14 @@ function lgDone(u){const ss=DB.sessions.filter(s=>s.uvId===u.id&&gById(s.gid)).s
 function lgAsk(u){if(!DB.groups.length){toast('Lege zuerst eine Lerngruppe an.');return go('gruppen')}
  $('#lgform').innerHTML=`<div class="box lgform" style="margin-bottom:14px"><p class="wide" style="margin:0">Wähle Lerngruppe und Datum. Danach öffnet sich die Stunde, und du kannst jedes Kind bewerten.</p><label>Lerngruppe<select id="lgsel">${DB.groups.map(g=>`<option value="${g.id}">${esc(g.name)} ${esc(g.jahr||'')}</option>`).join('')}</select></label><label>Datum<input type="date" id="lgdate" value="${today()}"></label><button class="btn pri" data-lg="do">Stunde in die Lernhistorie eintragen</button></div>`}
 
-function lgRoute(id){const p=id.split('/');if(currRoute(id))return true;if(fbRoute(id))return true;
+function lgRoute(id){if(tsRoute(id))return true;const p=id.split('/');if(currRoute(id))return true;if(fbRoute(id))return true;
  if(id==='hilfe'){helpView();return true}
  if(id==='gruppen'){lgHome();return true}
  if(p[0]==='g'){const g=gById(p[1]);g?lgGroup(g):lgHome();return true}
  if(p[0]==='s'){const s=DB.sessions.find(x=>x.id===p[1]);s&&gById(s.gid)?lgSession(s):lgHome();return true}
  if(p[0]==='k'){const g=gById(p[1]),k=g&&g.kids.find(x=>x.id===p[2]);k?lgKid(g,k):lgHome();return true}
  return false}
-function navMark(id){const sec=id==='reflexion'?'reflexion':(id==='fallberatung'||/^fb\//.test(id))?'fallberatung':(id==='curriculum'||/^cur\//.test(id))?'curriculum':id==='hilfe'?'hilfe':(id==='methoden'||/^m\//.test(id)||id==='methoden/loben')?'methoden':(id==='konflikte'||id==='konflikte-akut'||/^k\//.test(id))?'konflikte':(id==='nd'||id==='nd-akut'||/^nd\//.test(id))?'nd':(id==='gruppen'||/^[gsk]\//.test(id))?'gruppen':'';document.querySelectorAll('.mainnav button').forEach(b=>{b.dataset.nav===sec?(b.setAttribute('aria-current','page'),b.scrollIntoView&&b.parentNode.scrollWidth>b.parentNode.clientWidth&&b.parentNode.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})):b.removeAttribute('aria-current')})}
+function navMark(id){const sec=id==='reflexion'?'reflexion':(id==='fallberatung'||/^fb\//.test(id))?'fallberatung':(id==='curriculum'||/^cur\//.test(id))?'curriculum':id==='hilfe'?'hilfe':(id==='methoden'||/^m\//.test(id)||id==='methoden/loben')?'methoden':(id==='konflikte'||id==='konflikte-akut'||/^k\//.test(id))?'konflikte':(id==='nd'||id==='nd-akut'||/^nd\//.test(id))?'nd':(id==='teams'||/^teams\//.test(id))?'teams':(id==='gruppen'||/^[gsk]\//.test(id))?'gruppen':'';document.querySelectorAll('.mainnav button').forEach(b=>{b.dataset.nav===sec?(b.setAttribute('aria-current','page'),b.scrollIntoView&&b.parentNode.scrollWidth>b.parentNode.clientWidth&&b.parentNode.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})):b.removeAttribute('aria-current')})}
 
 function lgSubmit(f){if(f.id!=='lgnew')return;const name=f.name.value.trim();if(!name)return;const g={id:uid(),name,jahr:f.jahr.value.trim(),kids:parseKids(f.kids.value)};DB.groups.push(g);lgSave();go('g/'+g.id)}
 function lgImport(d){if(!d||!Array.isArray(d.groups)||!Array.isArray(d.sessions)){toast('Das ist keine gültige Sicherung.');return}
@@ -9871,6 +9880,12 @@ function helpData(){const Z=`${symL('++')} bis ${symL('--')}`;return [
   `<b>Im Ernstfall:</b> Unter „Konflikte begleiten“ oben auf „Jetzt im Konflikt“ tippen. Das Tool führt mit großen Knöpfen durch die fünf Schritte und zeigt passende Sätze für die gewählte Stufe.`,
   `<b>Situationen aus der Halle:</b> Neun typische Fälle wie Streit um den Ball, Foul, Regelstreit, Ausgrenzung oder Grenzüberschreitung beim Raufen, jeweils mit Vorgehen, Wiedergutmachung und Vorbeugen.`,
   `<b>In jeder Stunde:</b> Unter „Methoden und Rückmeldung“ steht, welche Konfliktsituation in dieser Stunde wahrscheinlich ist.`],[['konflikte','Konflikte öffnen'],['konflikte-akut','Fünf Schritte']]],
+ ['teams','Teams bilden',[
+  `<b>Schnell einteilen:</b> Unter „Teams bilden“ auf den großen Knopf tippen. Mit „Schütteln einschalten“ mischt das Tool neu, sobald du das Handy oder Tablet schüttelst.`,
+  `<b>Wer macht mit:</b> Wähle eine Lerngruppe oder eine freie Liste. Abwesende Kinder abhaken. Namen lassen sich einfügen oder als CSV laden, auch mit Stärke und Geschlecht (z. B. „Mia; 4; w“).`,
+  `<b>Wie einteilen:</b> zufällig, ausgeglichen nach Stärke oder leistungshomogen (für Partnerübungen wie Kämpfen), Geschlecht gleichmäßig verteilen oder getrennt, nach Anzahl oder Größe der Teams.`,
+  `<b>Regeln und Feinschliff:</b> „Nie zusammen“ und „Immer zusammen“ festlegen, Personen mit 📌 festhalten, zwei Namen antippen zum Tauschen.`,
+  `<b>Zeigen:</b> Vollbild für Beamer oder Tablet (ohne Stärkewerte), als Text kopieren, „Wer ist dran?“ für eine Zufallsauswahl, Einteilungen im Verlauf speichern.`],[['teams','Teams bilden öffnen']]],
  ['nd','Neurodivergente Kinder',[
   `<b>Nach Bedürfnissen:</b> Unter „Neurodivergente Kinder“ wählst du ein Bedürfnis wie Aufmerksamkeit, Reize oder Struktur. Mit den Profil-Knöpfen (ADHS, Autismus, LRS und weitere) hebst du passende Bedürfnisse hervor.`,
   `<b>Jede Bedürfnisseite</b> zeigt Anzeichen, Hilfen für alle Fächer mit Evidenzlage, Ideen für Deutsch, Mathematik, Sachunterricht und NaWi, Fremdsprachen sowie Musik und Kunst, dazu Sport mit TREE-Anpassungen.`,
@@ -11127,6 +11142,151 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-mf],[data-
 
 
 (function(){const L=window.jspdf;if(!L||L.__fs)return;L.__fs=1;const J=L.jsPDF;function W(...a){const d=new J(...a);const o=d.output;d.output=function(){try{if(!d.__fsDone){d.__fsDone=1;d.setProperties({author:'Felix Spee',creator:'Unterrichtsversuche Sport 1–13 (Felix Spee)',subject:'© 2026 Felix Spee. Konzipiert und fachlich verantwortet von Felix Spee, erstellt mit KI-Unterstützung.'});const n=d.internal.getNumberOfPages(),fs=d.getFontSize(),tc=d.getTextColor();for(let i=1;i<=n;i++){d.setPage(i);const w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight();d.setFontSize(6.5);d.setTextColor(130,130,130);d.text('© 2026 Felix Spee · Unterrichtsversuche Sport 1–13 · konzipiert und fachlich verantwortet von Felix Spee, erstellt mit KI-Unterstützung',w/2,h-3,{align:'center'})}d.setFontSize(fs);d.setTextColor(tc)}}catch(e){}return o.apply(d,arguments)};return d}Object.assign(W,J);W.prototype=J.prototype;L.jsPDF=W})();
+/* Teams bilden: Zufall, ausgeglichen nach Stärke, leistungshomogen, Geschlecht mischen oder trennen, Zusammen-/Nicht-zusammen-Regeln, Festhalten, Tauschen, Schütteln, Vollbild, Verlauf */
+const TS_KEY='uvsport.teams';
+const TS_COL=[['Rot','#dc2626'],['Blau','#2563eb'],['Gelb','#ca8a04'],['Grün','#16a34a'],['Orange','#ea580c'],['Lila','#7c3aed'],['Weiß','#64748b'],['Schwarz','#111827'],['Pink','#db2777'],['Türkis','#0d9488'],['Braun','#92400e'],['Grau','#6b7280']];
+const TS_TIER=['Adler','Bären','Delfine','Füchse','Geparden','Haie','Igel','Kängurus','Luchse','Pinguine','Wölfe','Zebras'];
+let TS=(()=>{try{return JSON.parse(localStorage.getItem(TS_KEY))||{}}catch(e){return{}}})();
+TS=Object.assign({src:'free',free:[],fapart:[],ftog:[],n:2,by:'n',size:4,mode:'bal',gs:'mix',nm:'farbe',hist:[],last:null},TS);
+let tsSel=null,tsShakeOn=false,tsLastShake=0;
+function tsSave(){try{localStorage.setItem(TS_KEY,JSON.stringify(TS))}catch(e){}}
+function tsGroup(){return TS.src!=='free'?(typeof gById==='function'&&gById(TS.src)):null}
+function tsPeople(){const g=tsGroup();if(g)return g.kids.filter(k=>k.aktiv!==false);if(TS.src!=='free')TS.src='free';return TS.free}
+function tsRules(){const g=tsGroup();if(g){g.tsApart=g.tsApart||[];g.tsTog=g.tsTog||[];return{apart:g.tsApart,tog:g.tsTog}}return{apart:TS.fapart,tog:TS.ftog}}
+function tsPersist(){tsGroup()?lgSave():null;tsSave()}
+const tsShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tsName=i=>TS.nm==='zahl'?`Team ${i+1}`:TS.nm==='tier'?TS_TIER[i%TS_TIER.length]:TS_COL[i%TS_COL.length][0];
+const tsCol=i=>TS_COL[i%TS_COL.length][1];
+const tsHere=p=>p.da!==false;
+
+function tsBuild(){
+ const ppl=tsPeople().filter(tsHere);if(ppl.length<2){toast('Mindestens zwei anwesende Personen auswählen.');return null}
+ let T=TS.by==='size'?Math.max(1,Math.ceil(ppl.length/Math.max(1,+TS.size||2))):Math.max(2,Math.min(+TS.n||2,ppl.length));
+ const R=tsRules(),ids=new Set(ppl.map(p=>p.id));
+ // Zusammen-Regeln zu Einheiten verbinden
+ const par={};ppl.forEach(p=>par[p.id]=p.id);const f=x=>par[x]===x?x:(par[x]=f(par[x]));
+ R.tog.filter(([a,b])=>ids.has(a)&&ids.has(b)).forEach(([a,b])=>par[f(a)]=f(b));
+ const um={};ppl.forEach(p=>{(um[f(p.id)]=um[f(p.id)]||[]).push(p)});
+ let units=Object.values(um);
+ const opp=(u,team)=>u.some(p=>team.some(q=>R.apart.some(([a,b])=>(a===p.id&&b===q.id)||(b===p.id&&a===q.id))));
+ const st=u=>u.reduce((s,p)=>s+(+p.st||3),0);
+ const pinned=TS.last&&TS.last.teams.length===T?TS.last.pins||{}:{};
+ // Geschlecht getrennt: eigene Teams je Geschlecht
+ if(TS.gs==='sep'){
+  const by={};ppl.forEach(p=>{const k=p.gs||'?';(by[k]=by[k]||[]).push(p)});const keys=Object.keys(by);
+  if(T<keys.length)T=keys.length;
+  let alloc=keys.map(k=>Math.max(1,Math.round(T*by[k].length/ppl.length)));
+  while(alloc.reduce((a,b)=>a+b,0)>T){const i=alloc.indexOf(Math.max(...alloc));if(alloc[i]>1)alloc[i]--;else break}
+  while(alloc.reduce((a,b)=>a+b,0)<T){const r=keys.map((k,i)=>by[k].length/alloc[i]);alloc[r.indexOf(Math.max(...r))]++}
+  let out=[];keys.forEach((k,i)=>{const sub=units.map(u=>u.filter(p=>(p.gs||'?')===k)).filter(u=>u.length);out=out.concat(tsFill(sub,alloc[i],opp,st,{}))});
+  return out}
+ return tsFill(units,T,opp,st,pinned)}
+
+function tsFill(units,T,opp,st,pinned){
+ const teams=Array.from({length:T},()=>[]);const total=units.reduce((s,u)=>s+u.length,0);const cap=Math.ceil(total/T);
+ units=units.filter(u=>{const pin=u.map(p=>pinned[p.id]).find(x=>x!=null&&x<T);if(pin!=null){teams[pin].push(...u);return false}return true});
+ if(TS.mode==='homo'){
+  units=tsShuffle(units).sort((a,b)=>st(b)/b.length-st(a)/a.length);
+  let t=0;units.forEach(u=>{while(t<T-1&&teams[t].length>=cap)t++;teams[t].push(...u)});return teams}
+ units=tsShuffle(units);if(TS.mode==='bal')units.sort((a,b)=>b.length-a.length||st(b)-st(a));else units.sort((a,b)=>b.length-a.length);
+ const gsC=(t,g)=>t.filter(p=>(p.gs||'')===g&&g).length;
+ units.forEach(u=>{
+  let best=null,bs=Infinity;tsShuffle(teams.map((t,i)=>i)).forEach(i=>{const t=teams[i];
+   let s=t.length*100;if(t.length+u.length>cap)s+=500;
+   if(opp(u,t))s+=10000;
+   if(TS.mode==='bal')s+=t.reduce((a,p)=>a+(+p.st||3),0)*3;
+   if(TS.gs==='mix')s+=u.reduce((a,p)=>a+gsC(t,p.gs||'')*40,0);
+   if(s<bs){bs=s;best=i}});
+  teams[best].push(...u)});
+ return teams}
+
+function tsShake(){const t=tsBuild();if(!t)return;const pins=TS.last?TS.last.pins||{}:{};
+ TS.last={at:new Date().toISOString(),teams:t.map(x=>x.map(p=>p.id)),names:t.map((x,i)=>tsName(i)),pins:TS.last&&TS.last.teams.length===t.length?pins:{}};tsSel=null;tsSave();tsView(true)}
+function tsById(id){return tsPeople().find(p=>p.id===id)}
+
+function tsResult(anim){const L=TS.last;if(!L)return `<p class="prose">Noch keine Teams gebildet. Tippe auf „Teams bilden“ oder schüttle das Gerät.</p>`;
+ const teams=L.teams.map(t=>t.map(tsById).filter(Boolean));
+ return `<div class="tsgrid${anim?' tsanim':''}">${teams.map((t,i)=>{const s=t.length?(t.reduce((a,p)=>a+(+p.st||3),0)/t.length):0;const g={};t.forEach(p=>{if(p.gs)g[p.gs]=(g[p.gs]||0)+1});
+  return `<div class="tscard" style="--c:${tsCol(i)}"><div class="tshead"><b>${esc(L.names[i]||tsName(i))}</b><span>${t.length} · Ø Stärke ${s.toFixed(1)}${Object.keys(g).length?' · '+Object.entries(g).map(([k,v])=>v+' '+k).join(', '):''}</span></div>
+  ${t.map(p=>`<div class="tsp${tsSel===p.id?' sel':''}"><button class="tsn" data-ts="sw" data-id="${p.id}">${esc(p.name)}</button><button class="tspin${L.pins&&L.pins[p.id]!=null?' on':''}" data-ts="pin" data-id="${p.id}" data-t="${i}" aria-label="${esc(p.name)} festhalten" title="Festhalten">📌</button></div>`).join('')}</div>`}).join('')}</div>
+  <p class="legend">Antippen eines Namens und dann eines Namens in einem anderen Team tauscht beide. 📌 hält eine Person beim nächsten Mischen in ihrem Team fest.</p>`}
+
+function tsView(anim){const P=tsPeople(),R=tsRules(),g=tsGroup(),G=(typeof DB!=='undefined'&&DB.groups)||[];
+ const here=P.filter(tsHere).length;
+ const opt=(v,l,cur)=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${l}</option>`;
+ const rows=P.map(p=>`<div class="tsrow"><label class="tsda"><input type="checkbox" data-tsp="da" data-id="${p.id}"${tsHere(p)?' checked':''}> ${esc(p.name)}</label>
+  <select data-tsp="st" data-id="${p.id}" aria-label="Stärke ${esc(p.name)}">${opt('','Stärke –',p.st||'')}${[1,2,3,4,5].map(n=>opt(n,n+(n===1?' schwach':n===5?' stark':''),p.st||'')).join('')}</select>
+  <select data-tsp="gs" data-id="${p.id}" aria-label="Geschlecht ${esc(p.name)}">${opt('','m/w/d –',p.gs||'')}${opt('m','m',p.gs||'')}${opt('w','w',p.gs||'')}${opt('d','d',p.gs||'')}</select>
+  ${g?'':`<button class="btn tsx" data-ts="del" data-id="${p.id}" aria-label="${esc(p.name)} entfernen">✕</button>`}</div>`).join('');
+ const pOpt=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ const rl=(arr,k,lab)=>arr.map(([a,b],i)=>{const A=tsById(a),B=tsById(b);return A&&B?`<span class="pill">${esc(A.name)} ${lab} ${esc(B.name)} <button class="lnk" style="margin:0" data-ts="rdel" data-k="${k}" data-i="${i}" aria-label="Regel löschen">✕</button></span>`:''}).join('');
+ app.innerHTML=`${g?`<div class="bar"><button class="btn" data-nav="g/${g.id}">← ${esc(g.name)}</button></div>`:''}
+ <div class="hero" style="--k:#0c4a6e"><span class="lab">Gruppen und Mannschaften</span><h1>Teams bilden</h1><p>Teile die Klasse zufällig, ausgeglichen oder nach ähnlicher Stärke ein, auf Knopfdruck oder durch Schütteln des Geräts. So entfällt das öffentliche Wählen, und du steuerst trotzdem, wer mit wem spielt.</p>
+ <p style="margin-top:12px"><button class="btn pri tsbig" data-ts="go">Teams bilden</button> <button class="btn tsghost" data-ts="shakeon">${tsShakeOn?'Schütteln ist an':'Schütteln einschalten'}</button></p></div>
+ <nav class="jump" aria-label="Bereiche"><button class="btn" data-to="ts-res">Ergebnis</button><button class="btn" data-to="ts-wer">Wer macht mit?</button><button class="btn" data-to="ts-wie">Wie einteilen?</button><button class="btn" data-to="ts-regeln">Regeln</button><button class="btn" data-to="ts-tipps">Tipps</button></nav>
+ ${SEC('01','Ergebnis',`${tsResult(anim)}<div class="bar2"><button class="btn pri" data-ts="go">Neu mischen</button><button class="btn" data-ts="full">Vollbild für Beamer oder Tablet</button><button class="btn" data-ts="copy">Als Text kopieren</button><button class="btn" data-ts="pick">Wer ist dran?</button><button class="btn" data-ts="keep">Im Verlauf speichern</button></div><div id="tspick"></div>`,'ts-res')}
+ ${SEC('02','Wer macht mit?',`<div class="lgform"><label>Liste<select data-tsc="src">${opt('free','Freie Liste',TS.src)}${G.map(x=>opt(x.id,'Lerngruppe: '+esc(x.name),TS.src)).join('')}</select></label></div>
+  <p class="prose">${here} von ${P.length} anwesend. Stärke (1 bis 5) und Geschlecht sind freiwillig und nur für dich sichtbar. Sie werden nur genutzt, wenn du unten ausgeglichene oder homogene Teams wählst.${g?' Die Angaben werden bei der Lerngruppe gespeichert.':''}</p>
+  <div class="bar2"><button class="btn" data-ts="all">Alle da</button><button class="btn" data-ts="none">Keiner da</button></div>
+  <div class="tslist">${rows||'<p class="prose">Noch niemand in der Liste.</p>'}</div>
+  ${g?'':`<label class="ist">Namen hinzufügen, einer pro Zeile. Optional mit Stärke und Geschlecht: <i>Mia; 4; w</i><textarea id="tsadd" rows="4" placeholder="Mia; 4; w&#10;Ali; 3; m&#10;Jonas"></textarea></label><div class="bar2"><button class="btn" data-ts="add">Hinzufügen</button><label class="btn">Datei laden (CSV, TXT)<input type="file" id="tsfile" accept=".csv,.txt,text/plain" hidden></label><button class="btn" data-ts="clear">Liste leeren</button></div>`}`,'ts-wer')}
+ ${SEC('03','Wie einteilen?',`<div class="lgform">
+  <label>Einteilen nach<select data-tsc="by">${opt('n','Anzahl der Teams',TS.by)}${opt('size','Größe der Teams',TS.by)}</select></label>
+  ${TS.by==='n'?`<label>Anzahl Teams<input type="number" min="2" max="12" data-tsc="n" value="${TS.n}"></label>`:`<label>Personen pro Team<input type="number" min="2" max="20" data-tsc="size" value="${TS.size}"></label>`}
+  <label>Art<select data-tsc="mode">${opt('rand','Zufällig',TS.mode)}${opt('bal','Ausgeglichen (Stärken gemischt)',TS.mode)}${opt('homo','Leistungshomogen (ähnlich Starke zusammen)',TS.mode)}</select></label>
+  <label>Geschlecht<select data-tsc="gs">${opt('off','egal',TS.gs)}${opt('mix','gleichmäßig verteilen',TS.gs)}${opt('sep','getrennte Teams',TS.gs)}</select></label>
+  <label>Teamnamen<select data-tsc="nm">${opt('farbe','Leibchenfarben',TS.nm)}${opt('zahl','Nummern',TS.nm)}${opt('tier','Tiere',TS.nm)}</select></label></div>
+  <div class="bar2"><button class="btn" data-ts="pairs">Schnell: Paare</button><button class="btn" data-ts="two">Schnell: 2 Mannschaften</button><button class="btn" data-ts="four">Schnell: 4 Gruppen</button></div>
+  <p class="legend"><b>Ausgeglichen</b> für Spiele und Wettkämpfe, damit beide Seiten eine Chance haben. <b>Leistungshomogen</b> für Partnerübungen, bei denen ähnliche Voraussetzungen zählen, zum Beispiel Kämpfen, Helfen und Sichern oder Partnerakrobatik. <b>Zufällig</b> für Übungsphasen und neue Begegnungen.</p>`,'ts-wie')}
+ ${SEC('04','Regeln',`<p class="prose">Halte fest, wer nie oder immer zusammen sein soll, zum Beispiel bei Konflikten, Schulbegleitung oder einem Kind, das einen festen Partner braucht.</p>
+  <div class="lgform"><label>Person<select id="tsa">${pOpt}</select></label><label>und<select id="tsb">${pOpt}</select></label></div>
+  <div class="bar2"><button class="btn" data-ts="apart">Nie zusammen</button><button class="btn" data-ts="tog">Immer zusammen</button></div>
+  <p>${rl(R.apart,'apart','≠')}${rl(R.tog,'tog','+')}</p>`,'ts-regeln')}
+ ${SEC('05','Verlauf',TS.hist.length?TS.hist.map((h,i)=>`<div class="mitem"><b>${dde(h.at.slice(0,10))} · ${esc(h.src)}</b><small>${h.teams.map((t,j)=>esc(h.names[j])+': '+t.map(esc).join(', ')).join(' | ')}</small><button class="lnk" style="margin:0" data-ts="hdel" data-i="${i}">Löschen</button></div>`).join(''):'<p class="prose">Gespeicherte Einteilungen erscheinen hier, die neueste oben.</p>','ts-verlauf')}
+ ${SEC('06','Tipps für faire Teams',`<ul class="cl"><li>Öffentliches Wählen durch Kapitäne beschämt oft dieselben Kinder. Zufall oder eine vorbereitete Einteilung vermeiden das.</li><li>Wechsle die Teams regelmäßig, damit alle mit allen zusammenarbeiten. Für längere Projekte (Turnier, Gestaltung) feste Teams für mehrere Stunden.</li><li>Stärkewerte sind eine grobe Planungshilfe, keine Bewertung. Zeige sie nie der Klasse. Das Vollbild blendet sie aus.</li><li>Prüfe das Ergebnis kurz, bevor du es zeigst, und tausche bei Bedarf mit zwei Fingertipps.</li><li>Bei Kindern, die mit Wechseln schwer zurechtkommen: Team vorher ankündigen und mit 📌 festhalten (<button class="lnk" style="margin:0" data-nav="nd/struktur">Struktur und Übergänge</button>).</li></ul>`,'ts-tipps')}
+ <p class="legend">Alle Daten bleiben auf diesem Gerät. Nutze am besten Vornamen oder Kürzel.</p>`}
+
+function tsFull(){const L=TS.last;if(!L)return;const teams=L.teams.map(t=>t.map(tsById).filter(Boolean));
+ const d=document.createElement('div');d.className='tsfull';d.innerHTML=`<button class="btn tsclose" data-ts="fclose">Schließen</button><div class="tsfg" style="--n:${Math.min(teams.length,4)}">${teams.map((t,i)=>`<div class="tsfc" style="--c:${tsCol(i)}"><h2>${esc(L.names[i])}</h2>${t.map(p=>`<p>${esc(p.name)}</p>`).join('')}</div>`).join('')}</div>`;
+ document.body.append(d);try{d.requestFullscreen&&d.requestFullscreen()}catch(e){}}
+function tsText(){const L=TS.last;return L?L.teams.map((t,i)=>L.names[i]+': '+t.map(id=>(tsById(id)||{}).name).filter(Boolean).join(', ')).join('\n'):''}
+function tsParse(txt){return String(txt||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const c=l.split(/[;,\t]/).map(x=>x.trim());const st=+c[1];const gs=(c[2]||'').toLowerCase()[0];
+ return{id:uid(),name:c[0].slice(0,40),st:st>=1&&st<=5?st:'',gs:['m','w','d'].includes(gs)?gs:(gs==='f'?'w':''),da:true}}).filter(p=>p.name&&!/^name$/i.test(p.name))}
+function tsMotion(e){const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+ if(m>35&&Date.now()-tsLastShake>1200&&/^#?teams/.test(location.hash)){tsLastShake=Date.now();tsShake()}}
+function tsEnableShake(){const on=()=>{window.addEventListener('devicemotion',tsMotion);tsShakeOn=true;toast('Schütteln ist an: Gerät kräftig schütteln, um neu zu mischen.');tsView()};
+ if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().then(r=>r==='granted'?on():toast('Ohne Erlaubnis geht Schütteln nicht. Der Knopf funktioniert immer.')).catch(()=>toast('Schütteln ist hier nicht verfügbar.'));
+ else if('DeviceMotionEvent' in window)on();else toast('Dieses Gerät meldet keine Bewegung. Nutze den Knopf.')}
+function tsRoute(id){if(id==='teams'){tsView();return true}const p=id.split('/');if(p[0]==='teams'&&p[1]==='g'){if(gById(p[2])){if(TS.src!==p[2]){TS.src=p[2];TS.last=null;tsSave()}}tsView();return true}return false}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;const a=b.dataset.ts,P=tsPeople(),R=tsRules();
+ const quick=(by,v)=>{TS.by=by;by==='n'?TS.n=v:TS.size=v;TS.last=null;tsShake()};
+ switch(a){
+ case'go':tsShake();break;
+ case'shakeon':tsEnableShake();break;
+ case'pairs':TS.mode=TS.mode==='rand'?'rand':'homo';quick('size',2);break;
+ case'two':quick('n',2);break;case'four':quick('n',4);break;
+ case'all':P.forEach(p=>p.da=true);tsPersist();tsView();break;
+ case'none':P.forEach(p=>p.da=false);tsPersist();tsView();break;
+ case'del':TS.free=TS.free.filter(p=>p.id!==b.dataset.id);tsSave();tsView();break;
+ case'clear':if(confirm('Freie Liste wirklich leeren?')){TS.free=[];TS.fapart=[];TS.ftog=[];TS.last=null;tsSave();tsView()}break;
+ case'add':{const n=tsParse(document.getElementById('tsadd').value);TS.free.push(...n);tsSave();toast(n.length+' hinzugefügt.');tsView();break}
+ case'apart':case'tog':{const x=document.getElementById('tsa').value,y=document.getElementById('tsb').value;if(!x||x===y){toast('Bitte zwei verschiedene Personen wählen.');break}R[a].push([x,y]);tsPersist();tsView();break}
+ case'rdel':R[b.dataset.k].splice(+b.dataset.i,1);tsPersist();tsView();break;
+ case'pin':{const L=TS.last;L.pins=L.pins||{};const id=b.dataset.id;L.pins[id]!=null?delete L.pins[id]:L.pins[id]=+b.dataset.t;tsSave();tsView();break}
+ case'sw':{const id=b.dataset.id,L=TS.last;if(!tsSel){tsSel=id;tsView();break}if(tsSel===id){tsSel=null;tsView();break}
+  const ti=L.teams.findIndex(t=>t.includes(tsSel)),tj=L.teams.findIndex(t=>t.includes(id));
+  if(ti!==tj){L.teams[ti][L.teams[ti].indexOf(tsSel)]=id;L.teams[tj][L.teams[tj].indexOf(id)]=tsSel;if(L.pins){delete L.pins[id];delete L.pins[tsSel]}tsSave()}tsSel=null;tsView();break}
+ case'full':tsFull();break;
+ case'fclose':{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}b.closest('.tsfull').remove();break}
+ case'copy':{const t=tsText();if(!t)break;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Teams kopiert.')).catch(()=>prompt('Zum Kopieren markieren:',t));break}
+ case'pick':{const h=P.filter(tsHere);if(!h.length)break;const p=h[Math.floor(Math.random()*h.length)];document.getElementById('tspick').innerHTML=`<div class="box tspk"><h4>Dran ist:</h4><p>${esc(p.name)}</p></div>`;break}
+ case'keep':{const L=TS.last;if(!L)break;const g=tsGroup();TS.hist.unshift({at:L.at,src:g?g.name:'Freie Liste',names:L.names,teams:L.teams.map(t=>t.map(id=>(tsById(id)||{}).name).filter(Boolean))});TS.hist=TS.hist.slice(0,20);tsSave();toast('Im Verlauf gespeichert.');tsView();break}
+ case'hdel':TS.hist.splice(+b.dataset.i,1);tsSave();tsView();break}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.tsp){const p=tsById(t.dataset.id);if(!p)return;if(t.dataset.tsp==='da')p.da=t.checked;else p[t.dataset.tsp]=t.dataset.tsp==='st'?(t.value?+t.value:''):t.value;tsPersist();if(t.dataset.tsp==='da'){const y=scrollY;tsView();scrollTo(0,y)}}
+ else if(t.dataset.tsc){const k=t.dataset.tsc;TS[k]=['n','size'].includes(k)?Math.max(1,+t.value||2):t.value;if(['src','by','gs'].includes(k))TS.last=null;tsSave();const y=scrollY;tsView();scrollTo(0,y)}
+ else if(t.id==='tsfile'&&t.files[0]){const r=new FileReader();r.onload=()=>{const n=tsParse(r.result);TS.free.push(...n);TS.src='free';tsSave();toast(n.length+' Namen geladen.');tsView()};r.readAsText(t.files[0])}});
+
 function route(){const id=location.hash.slice(1);navMark(id);if(methRoute(id)){if(id!=='methoden/loben')window.scrollTo(0,0);return}if(konfRoute(id)){window.scrollTo(0,0);return}if(ndRoute(id)){window.scrollTo(0,0);return}if(lgRoute(id)){window.scrollTo(0,0);return}const u=UV.find(x=>x.id===id);if(u)return detailView(u);if(id==='ergebnisse'){syncDraft();resultsView()}else{homeView()}window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),4500)}
