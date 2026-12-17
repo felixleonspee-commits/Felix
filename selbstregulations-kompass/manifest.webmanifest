@@ -1,7 +1,7 @@
 {
- "name": "Resilienz-Kompass",
- "short_name": "Resilienz",
- "description": "Prozessbegleiter zur Stressregulation und Resilienz. Daten bleiben auf dem Gerät.",
+ "name": "Selbstregulations-Kompass",
+ "short_name": "Kompass",
+ "description": "Prozessbegleiter zur Stress- und Selbstregulation. Daten bleiben auf dem Gerät.",
  "lang": "de",
  "start_url": "./",
  "scope": "./",
