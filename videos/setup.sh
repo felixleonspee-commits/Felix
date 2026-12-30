@@ -19,3 +19,6 @@ pw=$(node -p "require('playwright/package.json').version" 2>/dev/null || true)
 uv pip install -q --python .venv/bin/python "playwright${pw:+==$pw}"
 .venv/bin/python -c 'import cv2, numpy, scipy, skia, uharfbuzz, playwright'
 echo "Video-Werkzeuge bereit: $(pwd)/.venv/bin/python"
+
+# Lemo-Opuscar lädt aus dem Netz. Scheitert das, bleiben Cinetic und die Sitzung trotzdem nutzbar.
+videos/setup-lemo.sh || echo "Lemo-Opuscar ist nicht vollständig eingerichtet. Später erneut: videos/setup-lemo.sh"
