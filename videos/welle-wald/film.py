@@ -264,19 +264,17 @@ def sc_split(f, s):
     a = lambda: shot('track', 6.05 + u * .9, [(t, x, y + 95 * swap) for t, x, y in T_TRACK], 1.9, w=W, h=h, warm=.3)
     b = lambda: shot('rocks', 4.95 + u * .7, T_ROCKS, 1.25, w=W, h=h, gain=1.5, gamma=.78, warm=.5)
     x = (b(), a()) if swap else (a(), b()); return np.concatenate([x[0], np.full((20, W, 3), (190, 215, 232), 'f4'), x[1]])
-def sc_collage(f, s):
-    """Beides in einem Bild: der Biker springt über die Welle in die Sonne, der Surfer kreuzt darunter."""
-    o = shot('sun', 15.5 + s, [(14, 860, 520), (19, 690, 520)], 1.18, gain=1.04, warm=.3); o[..., 1] = np.minimum(o[..., 1], o[..., 0] + .66 * np.maximum(o[..., 2] - o[..., 0], 0)); o[..., 0] = np.minimum(o[..., 0], .8 * o[..., 2]); o[..., 1] = np.minimum(o[..., 1], .95 * o[..., 2]); q = clamp(s / 2.05); st = int(f // 2) * 2
-    g = rng('c', st).normal(0, 1, 4); e = q
-    o = stick(o, 'surf', 470, -180 + 1130 * out3(s / 1.5) * .72, 1290 + 26 * np.sin(s * 4) + g[0] * 2, 8 * np.sin(s * 3.2) + g[1])
-    x = 1180 - 640 * out3(s / 1.6); y = 1010 - 4 * 480 * (e * .62) * (1 - e * .62)
-    return stick(o, 'bike', int(700 - 120 * e) // 8 * 8, x + g[2] * 2, y, 14 - 22 * e + g[3])
+def sc_gegenlicht(f, s): return shot('sonne', 1.88 + s, [(1.4, 480, 560), (2.2, 520, 560), (2.6, 480, 560), (3, 400, 560)], 1.08, gain=1.35, gamma=.82, warm=1.)
+def sc_abend(f, s):
+    o = shot('sun', 15.5 + s, [(14, 860, 520), (19, 690, 520)], 1.18 + .06 * s, gain=1.04, warm=.3)
+    o[..., 1] = np.minimum(o[..., 1], o[..., 0] + .66 * np.maximum(o[..., 2] - o[..., 0], 0))   # kein grüngelber Rand um die Sonne
+    o[..., 0] = np.minimum(o[..., 0], .8 * o[..., 2]); o[..., 1] = np.minimum(o[..., 1], .95 * o[..., 2]); return o
 def sc_walk(f, s): return shot('walk', 7.75 + s, [(7, 880, 700), (9.3, 800, 720), (10.8, 720, 690)], 1.35 - .1 * s, gain=1.12, warm=.4)
 def sc_end(f, s): return shot('shore', 4.5 + s, C(1010, 520), 1.08 + .015 * s, gain=1.08, warm=.4)
 
-SCENES = [(0, sc_open), (4, sc_silh), (6, sc_foam), (8, sc_aerial), (10, sc_frz1), (12, sc_strip), (16, sc_ridge), (20, sc_stunt), (22, sc_neon), (24, sc_plat), (26, sc_rocks), (28, sc_ramp), (30, sc_frz2), (32, sc_split), (36, sc_collage), (40, sc_walk), (44, sc_end), (48, None)]
+SCENES = [(0, sc_open), (4, sc_silh), (6, sc_foam), (8, sc_aerial), (10, sc_frz1), (12, sc_strip), (16, sc_ridge), (20, sc_stunt), (22, sc_neon), (24, sc_plat), (26, sc_rocks), (28, sc_ramp), (30, sc_frz2), (32, sc_split), (36, sc_gegenlicht), (38, sc_abend), (40, sc_walk), (44, sc_end), (48, None)]
 SLIPS = {12, 32}                     # Film springt
-LEAKS = {8: 1, 16: -1, 20: 1, 36: -1, 40: 1, 44: -1}  # Lichteinfall über dem Schnitt
+LEAKS = {8: 1, 16: -1, 20: 1, 36: -1, 38: 1, 40: 1, 44: -1}  # Lichteinfall über dem Schnitt
 HITS = {4, 6, 8, 20, 22, 24, 26, 28, 34}          # kurzer Farbversatz auf dem Schlag
 
 def scene(f):
